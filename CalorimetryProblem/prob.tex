@@ -109,14 +109,11 @@ Multiplying both sides of the ODE by $\mu(t)$, we get
 \mu(t) T &=  \int \mu(t) f(t) dt   \\
 \mu(t) T &=  \int \left( m_h c_h + \alpha c_w t \right)^2 \left(  \frac{\alpha c_w (T_h + T_w) + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{m_h c_h + \alpha c_w t}  \right) dt   \\
 \end{align*}
-Let's simplify by re-notating: \\
-$m_h c_h = A$ \\
-$\alpha c_w := B$ \\
-$\alpha c_w (T_h + T_w) := C$
 \begin{align*}
-&= \int \left( A + Bt \right)^2 \left(  \frac{C + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{ A + Bt }  \right) dt \\ \\
-&= \int \left( A + Bt \right)  \left( C + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) \right) dt \\ \\
-&= \underbrace {AC \int dt }_{AC t} + \underbrace { BC \int t dt }_{ \frac{1}{2} BC t^2} + Ap_g \int \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt + Bp_g \int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt   \\ \\
+&= \int \left( m_h c_h + \alpha c_w t \right)^2 \left(  \frac{\alpha c_w (T_h + T_w) + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{ m_h c_h +  \alpha c_w t }  \right) dt \\ \\
+&= \int \left( m_h c_h +  \alpha c_w t \right)  \left( \alpha c_w (T_h + T_w) + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) \right) dt \\ \\
+&= \underbrace {m_h c_h \alpha c_w (T_h + T_w) \int dt }_{m_h c_h \alpha c_w (T_h + T_w) t} + \underbrace { (\alpha c_w)^2 (T_h + T_w) \int t dt }_{ \frac{1}{2} (\alpha c_w)^2 (T_h + T_w) t^2}  \\   
+& \;\;\;\;\;\;\;\;\;\;  + m_h c_hp_g \int \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt + \alpha c_w p_g \int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt   \\ \\
 \end{align*}
 By integration by parts, 
 \begin{align*}
@@ -127,7 +124,34 @@ By integration by parts,
 \end{align*}
 Also by integration by parts, 
 \begin{align*}
-\int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt &= t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \frac{\alpha}{2} \int \frac{ t^2 }{M_0 - \alpha t}dt \\
+\int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt &= \frac{1}{2} t^2 \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \frac{\alpha}{2} \int \frac{ t^2 }{M_0 - \alpha t}dt \\
+\end{align*}
+For the last piece,
+\begin{align*}
+\int \frac{ t^2 }{M_0 - \alpha t}dt
+\end{align*}
+Let $u = M_0 - \alpha t$. Then $du = -\alpha dt$ and $t = (M_0 - u) / \alpha$
+\begin{align*}
+&= -\frac{1}{\alpha} \int \frac{ \left( \frac{M_0 - u}{\alpha} \right) ^2 }{u}du \\ \\
+&= -\frac{1}{\alpha^3} \int \frac{(M_0 - u)^2}{u}du \\ \\
+&= -\frac{M_0^2}{\alpha^3} \ln |u| + \frac{2M_0}{\alpha^3} u - \frac{1}{2 \alpha^3} u^2  \\ \\
+&= -\frac{M_0^2}{\alpha^3} \ln (M_0 - \alpha t) + \frac{2M_0}{\alpha^3} (M_0 - \alpha t) - \frac{1}{2 \alpha^3} (M_0 - \alpha t)^2 + C_0  \\
+\end{align*}
+Note that on our domain of interest, the water in the tank $M_0 - \alpha t$ is strictly positive. Putting all our pieces together, the temperature of the hamster is thus
+\begin{align*}
+T(t) &= \frac{1}{\left( m_h c_h + \alpha c_w t \right)^2} \left[ m_h c_h \alpha c_w (T_h + T_w) t + \frac{1}{2} (\alpha c_w)^2 (T_h + T_w) t^2 \right. \\
+&+ \left. m_h c_h p_g \left( t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) + \frac{M_0}{\alpha} \ln (M_0 - \alpha t) + t \right) \right.  \\
+&+ \left. \alpha c_w p_g \left( \frac{1}{2} t^2 \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) + \frac{M_0^2}{2 \alpha^2} \ln (M_0 - \alpha t) - \frac{M_0}{\alpha^2} (M_0 - \alpha t) + \frac{1}{4 \alpha^2} (M_0 - \alpha t)^2    \right) + C_0 \right]  \\
+\end{align*}
+We now enforce our initial condition $T(0) = T_h$:
+\begin{align*}
+T(0) &= \frac{1}{\left( m_h c_h \right)^2} \left[ m_h c_h p_g \left(\frac{M_0}{\alpha} \ln (M_0) \right) \right. \\
+&+ \left. \alpha c_w p_g \left( + \frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right) + C_0 \right] = T_h  \\
+\end{align*}
+Hence 
+\begin{align*}
+T(0) &= \frac{1}{\left( m_h c_h \right)^2} \left[ m_h c_h p_g \left(\frac{M_0}{\alpha} \ln (M_0) \right) \right. \\
+&+ \left. \alpha c_w p_g \left( + \frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right) + C_0 \right] = T_h  \\
 \end{align*}
 }
 \end{flushleft}
