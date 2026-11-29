@@ -27,11 +27,11 @@ Andrew Yonan \\
 
 \vspace{0.5in}
 
-A hamster has mass $m_h$, heat capacity $c_h$, and initial temperature $T_h$. Its tub of water has $M_0$ grams of water initially, heat capacity $c_w$, and initial temperature $T_w$. The tub of water is connected to the hamster's spin wheel, so that it may heat the water up by running. \\
+A hamster has mass $m_h$, heat capacity $c_h$, and initial temperature $T_h$. Its tub of water has $M_0$ grams of water initially, heat capacity $c_w$, and initial temperature $T_w$. The tub of water is connected to the hamster's spin wheel, so that it may heat the water up by running. Also connected to the tub is a straw, so that, while running, the hamster can drink water from the tank. Assume it drinks $\alpha$ grams of water per second. \\
 \vspace{0.2in}
-Let $T(t)$ be the temperature of the hamster and $W(t)$ be the temperature of the water. While running, the hamster transfers $p_{g}$ watts of power to the water, and simultaneously expends $p_{e} = \beta (T_h - T(t))$ watts of power to regulate its internal body temperature, where $\beta$ is an unknown constant of appropriate units (the colder the hamster is, the more energy it must expend per unit time in its effort to heat itself back up). Assume that the power it expends on temperature regulation simply diffuses into its flesh to heat it up. \\
+Let $T(t)$ be the temperature of the hamster and $W(t)$ be the temperature of the water. While running, the hamster transfers $p_{g}$ watts of power to the water, and simultaneously expends $p_{e} = \alpha c_w (T_h - T(t))$ watts of power to regulate its internal body temperature. Assume that the power it expends on temperature regulation simply diffuses into its flesh to heat it up. \\
 \vspace{0.2in}
-Say that the hamster runs on the wheel while drinking water from the tub through a straw at a rate of $\alpha$ grams per second. Determine the hamster's body temperature as a function of time. \\
+Determine the hamster's body temperature as a function of time. \\
 \vspace{0.2in}
 \textcolor{blue}{\textbf{Solution — } We first derive the temperature of the water $W(t)$ at time $t$. The mass of water in the tub at time $t$ is
 $$m_w(t) = M_0 - \alpha t$$
@@ -49,56 +49,85 @@ Rearranging,
 Hence
 \begin{align*}
 W(t) &= \int \frac{p_g}{c_w (M_0 - \alpha t)} dt \\ \\
-&= -\frac{p_g}{c_w \alpha} \ln (M_0 - \alpha t) + C_0 \\
+&= -\frac{p_g}{\alpha c_w} \ln (M_0 - \alpha t) + C_0 \\
 \end{align*}
 Enforcing the initial condition $W(0) = T_w$,
 \begin{align*}
-& W(0) = -\frac{p_g}{c_w \alpha} \ln M_0 + C_0 = T_w \\
-\implies& C_0 = T_w + \frac{p_g}{c_w \alpha} \ln M_0
+& W(0) = -\frac{p_g}{\alpha c_w} \ln M_0 + C_0 = T_w \\
+\implies& C_0 = T_w + \frac{p_g}{\alpha c_w} \ln M_0
 \end{align*}
 \begin{align*}
-\implies W(t) &= -\frac{p_g}{c_w \alpha} \ln (M_0 - \alpha t) + \left( T_w + \frac{p_g}{c_w \alpha} \ln M_0 \right) \\
-&= T_w + \frac{p_g}{c_w \alpha} \ln \left( \frac{M_0}{M_0 - \alpha t} \right)
+\implies W(t) &= -\frac{p_g}{\alpha c_w} \ln (M_0 - \alpha t) + \left( T_w + \frac{p_g}{\alpha c_w} \ln M_0 \right) \\
+&= T_w + \frac{p_g}{\alpha c_w} \ln \left( \frac{M_0}{M_0 - \alpha t} \right)
 \end{align*}
 We now find out how the hamster's temperature will change, using the fact that we now know the precise temperature of the water it's drinking.  \\
 \vspace{0.2in}
 At the moment the hamster has ingested $\alpha t$ grams of water, its effective mass-accounted heat capacity (taking its ingested water as adjoined mass) is
-$$C_h(t) = m_h c_h + c_w \alpha t$$
+$$C_h(t) = m_h c_h + \alpha c_w t$$
 In a small time interval $dt$, the hamster's drinking adds $\alpha dt$ grams of water to its system.  Because this is an infinitesimal amount of water, we can assume it reaches equilibrium temperature instantaneously—that is, it becomes the temperature of the hamster instantly and releases the following energy into the hamster's system (applying $\Delta Q = mc \Delta T$): 
 \begin{align*}
 dQ_{drink} &= (\alpha dt) c_w (W - T) \\
 &= \alpha c_w (W - T) dt \\
 \end{align*}
-While it's running on the wheel, the hamster is also expending $p_{e} = \beta (T_h - T)$ watts of power for its own internal temperature regulation. If this excess simply goes into heating the hamster's body, then it contributes
+While it's running on the wheel, the hamster is also expending $p_{e} = \alpha c_w (T_h - T)$ watts of power for its own internal temperature regulation. If this excess simply goes into heating the hamster's body, then it contributes
 \begin{align*}
-dQ_{reg} &= \beta (T_h - T) dt \\
+dQ_{reg} &= \alpha c_w (T_h - T) dt \\
 \end{align*}
 jewels of energy. Both the energy contributions from the temperature regulation mechanism and from the ingested water are combining in a small time step to produce a small change in the hamster's temperature, $dT$:
 \begin{align*}
 dQ_{drink} + dQ_{reg} &= C_h(t) dT  \\ \\
-\alpha c_w (W - T) dt + \beta (T_h - T) dt &= (m_h c_h + c_w \alpha t) dT  \\ \\
-\left[ \vphantom{\frac{1}{1}} \alpha c_w (W - T) + \beta (T_h - T) \right] dt &= (m_h c_h + c_w \alpha t) dT  
+\alpha c_w (W - T) dt + \alpha c_w (T_h - T) dt &= (m_h c_h + \alpha c_w t) dT  \\ \\
+\left[ \vphantom{\frac{1}{1}} (W - T) +(T_h - T) \right]  \alpha c_w  dt &= (m_h c_h + \alpha c_w t) dT  \\ \\
+\left[ \vphantom{\frac{1}{1}} T_h + W - 2T \right]  \alpha c_w  dt &= (m_h c_h + \alpha c_w t) dT  \\
 \end{align*}
 \begin{align*}
-\frac{dT}{dt} = \frac{ \alpha c_w (W - T) + \beta (T_h - T)}{m_h c_h + c_w \alpha t} 
+\frac{dT}{dt} = \frac{ \alpha c_w (T_h + W - 2T)}{m_h c_h + \alpha c_w t}  \\
 \end{align*}
 Since we were able to solve for the water temperature $W(t)$ independently, we can simply plug our expression $W(t)$ into the above, to produce the full differential equation for the temperature of the hamster.
 \begin{align*}
-\frac{dT}{dt} &= \frac{ \alpha c_w \left( T_w + \frac{p_g}{c_w \alpha} \ln \left( \frac{M_0}{M_0 - \alpha t} \right) - T \right) + \beta (T_h - T)}{m_h c_h + c_w \alpha t} \\ \\
-&= \underbrace{ \frac{\alpha c_w T_w + \beta T_h + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{m_h c_h + c_w \alpha t} }_{f(t)} - \underbrace{ \frac{\beta + \alpha c_w}{m_h c_h + c_w \alpha t} }_{g(t)} T 
+\frac{dT}{dt} &= \frac{ \alpha c_w \left( T_h + T_w + \frac{p_g}{\alpha c_w} \ln \left( \frac{M_0}{M_0 - \alpha t}  \right) - 2T \right) }{m_h c_h + \alpha c_w t}  \\ \\
+&= \underbrace{ \frac{\alpha c_w (T_h + T_w) + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{m_h c_h + \alpha c_w t} }_{f(t)} - \underbrace{ \frac{2\alpha c_w}{m_h c_h + \alpha c_w t} }_{g(t)} T  \\
 \end{align*}
 This differential equation is of the form $T' = f(t) - g(t) T$, re-writable in standard form as a linear non-homogeneous first order, non-constant coefficient ODE:
 \begin{align*}
 T' + g(t) T = f(t)
 \end{align*}
-This equation is exactly of the form of an integrating-factor problem. We multiply both sides of the ODE by an integrating factor $\mu(t)$ such that a product-rule emerges. By the standard process, let
+This equation is of the form of an integrating-factor problem. We multiply both sides of the ODE by an integrating factor $\mu(t)$ such that a product-rule emerges. By the standard process, let
 \begin{align*}
 \mu(t) = \exp \left[ \int g(t) dt \right] \\
 \end{align*}
 Where 
 \begin{align*}
-\int g(t) dt &= \int \frac{\beta + \alpha c_w}{m_h c_h + c_w \alpha t} dt  \\ \\
-&=  \frac{\beta + \alpha c_w}{c_w \alpha} \ln \left( m_h c_h + c_w \alpha t \right)   \\
+\int g(t) dt &= \int \frac{2\alpha c_w}{m_h c_h + \alpha c_w t} dt  \\ \\
+&=  2 \ln \left( m_h c_h + \alpha c_w t \right)   \\ \\
+\implies& \mu(t) =  \left( m_h c_h + \alpha c_w t \right)^2
+\end{align*}
+Multiplying both sides of the ODE by $\mu(t)$, we get
+\begin{align*}
+\mu(t) T' + \underbrace{ \mu(t) g(t) }_{\mu'(t)} T &= \mu(t) f(t) \\
+\frac{d}{dt} \left( \vphantom{\frac{1}{1}} \mu(t) T \right) &=  \mu(t) f(t)  \\
+\mu(t) T &=  \int \mu(t) f(t) dt   \\
+\mu(t) T &=  \int \left( m_h c_h + \alpha c_w t \right)^2 \left(  \frac{\alpha c_w (T_h + T_w) + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{m_h c_h + \alpha c_w t}  \right) dt   \\
+\end{align*}
+Let's simplify by re-notating: \\
+$m_h c_h = A$ \\
+$\alpha c_w := B$ \\
+$\alpha c_w (T_h + T_w) := C$
+\begin{align*}
+&= \int \left( A + Bt \right)^2 \left(  \frac{C + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{ A + Bt }  \right) dt \\ \\
+&= \int \left( A + Bt \right)  \left( C + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) \right) dt \\ \\
+&= \underbrace {AC \int dt }_{AC t} + \underbrace { BC \int t dt }_{ \frac{1}{2} BC t^2} + Ap_g \int \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt + Bp_g \int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt   \\ \\
+\end{align*}
+By integration by parts, 
+\begin{align*}
+\int \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt &= t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \int \frac{\alpha t}{M_0 - \alpha t}dt \\
+&= t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \int \frac{M_0 - (M_0 - \alpha t)}{M_0 - \alpha t}dt \\ \\
+&= t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \int \frac{M_0}{M_0 - \alpha t} dt + \int dt \\ \\
+&= t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) + \frac{M_0}{\alpha} \ln (M_0 - \alpha t) + t + C_0 \\ \\
+\end{align*}
+Also by integration by parts, 
+\begin{align*}
+\int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt &= t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \frac{\alpha}{2} \int \frac{ t^2 }{M_0 - \alpha t}dt \\
 \end{align*}
 }
 \end{flushleft}

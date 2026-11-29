@@ -1,3 +1,12 @@
+Also by integration by parts, 
+\begin{align*}
+\int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt &= \frac{1}{2} t^2 \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \frac{1}{2} \int \left( \frac{\alpha^2}{M_0} t^3 - \alpha t^2 \right) dt \\
+&= t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \frac{\alpha^2}{8M_0} t^4 + \frac{1}{6} \alpha t^3 \\
+\end{align*}
+
+
+
+
 When we bring two bodies into a closed-system and allow them to reach thermal equilibrium, then the equilibrium temperature is given by (derived from conservation of energy $\Delta Q_1 = -\Delta Q_2 $)
 $$T_{eq} = \frac{m_1 c_1 T_1 + m_2 c_2 T_2}{m_1 c_1 + m_2 c_2}$$ \\
 Hence, when this system of hamster-and-ingested-water reaches equilibrium, the hamster's temperature will be
