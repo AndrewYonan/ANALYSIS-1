@@ -1,0 +1,110 @@
+
+\documentclass[12pt]{article}
+\pagestyle{empty} \topmargin -0.5in \textheight 9in \textwidth 6.5in
+\oddsidemargin -0in
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[normalem]{ulem}
+\usepackage{enumerate}
+\usepackage{xcolor}
+
+\DeclareMathOperator{\tr}{tr}
+
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+
+
+
+\begin{center}
+{\bf Calorimetry Problem} \\
+Andrew Yonan \\
+\end{center}
+
+\vspace{0.5in}
+
+A hamster has mass $m_h$, heat capacity $c_h$, and initial temperature $T_h$. Its tub of water has $M_0$ grams of water initially, heat capacity $c_w$, and initial temperature $T_w$. The tub of water is connected to the hamster's spin wheel, so that it may heat the water up by running. \\
+\vspace{0.2in}
+Let $T(t)$ be the temperature of the hamster and $W(t)$ be the temperature of the water. While running, the hamster transfers $p_{g}$ watts of power to the water, and simultaneously expends $p_{e} = \beta (T_h - T(t))$ watts of power to regulate its internal body temperature, where $\beta$ is an unknown constant of appropriate units (the colder the hamster is, the more energy it must expend per unit time in its effort to heat itself back up). Assume that the power it expends on temperature regulation simply diffuses into its flesh to heat it up. \\
+\vspace{0.2in}
+Say that the hamster runs on the wheel while drinking water from the tub through a straw at a rate of $\alpha$ grams per second. Determine the hamster's body temperature as a function of time. \\
+\vspace{0.2in}
+\textcolor{blue}{\textbf{Solution — } We first derive the temperature of the water $W(t)$ at time $t$. The mass of water in the tub at time $t$ is
+$$m_w(t) = M_0 - \alpha t$$
+and in the time interval $dt$, the hamster transfers 
+$$dQ = p_{g} dt$$
+jewels of energy to the water by running on the wheel. Hence, according to the energy-temperature relation ($\Delta Q = mc \Delta T$), we have \\
+\begin{align*}
+dQ &= m_w(t) c_w dW \\
+p_{g} dt &= m_w(t) c_w dW \\
+\end{align*}
+Rearranging,
+\begin{align*}
+& \frac{dW}{dt} = \frac{p_g}{c_w m_w(t)} \\
+\end{align*}
+Hence
+\begin{align*}
+W(t) &= \int \frac{p_g}{c_w (M_0 - \alpha t)} dt \\ \\
+&= -\frac{p_g}{c_w \alpha} \ln (M_0 - \alpha t) + C_0 \\
+\end{align*}
+Enforcing the initial condition $W(0) = T_w$,
+\begin{align*}
+& W(0) = -\frac{p_g}{c_w \alpha} \ln M_0 + C_0 = T_w \\
+\implies& C_0 = T_w + \frac{p_g}{c_w \alpha} \ln M_0
+\end{align*}
+\begin{align*}
+\implies W(t) &= -\frac{p_g}{c_w \alpha} \ln (M_0 - \alpha t) + \left( T_w + \frac{p_g}{c_w \alpha} \ln M_0 \right) \\
+&= T_w + \frac{p_g}{c_w \alpha} \ln \left( \frac{M_0}{M_0 - \alpha t} \right)
+\end{align*}
+We now find out how the hamster's temperature will change, using the fact that we now know the precise temperature of the water it's drinking.  \\
+\vspace{0.2in}
+At the moment the hamster has ingested $\alpha t$ grams of water, its effective mass-accounted heat capacity (taking its ingested water as adjoined mass) is
+$$C_h(t) = m_h c_h + c_w \alpha t$$
+In a small time interval $dt$, the hamster's drinking adds $\alpha dt$ grams of water to its system.  Because this is an infinitesimal amount of water, we can assume it reaches equilibrium temperature instantaneously—that is, it becomes the temperature of the hamster instantly and releases the following energy into the hamster's system (applying $\Delta Q = mc \Delta T$): 
+\begin{align*}
+dQ_{drink} &= (\alpha dt) c_w (W - T) \\
+&= \alpha c_w (W - T) dt \\
+\end{align*}
+While it's running on the wheel, the hamster is also expending $p_{e} = \beta (T_h - T)$ watts of power for its own internal temperature regulation. If this excess simply goes into heating the hamster's body, then it contributes
+\begin{align*}
+dQ_{reg} &= \beta (T_h - T) dt \\
+\end{align*}
+jewels of energy. Both the energy contributions from the temperature regulation mechanism and from the ingested water are combining in a small time step to produce a small change in the hamster's temperature, $dT$:
+\begin{align*}
+dQ_{drink} + dQ_{reg} &= C_h(t) dT  \\ \\
+\alpha c_w (W - T) dt + \beta (T_h - T) dt &= (m_h c_h + c_w \alpha t) dT  \\ \\
+\left[ \vphantom{\frac{1}{1}} \alpha c_w (W - T) + \beta (T_h - T) \right] dt &= (m_h c_h + c_w \alpha t) dT  
+\end{align*}
+\begin{align*}
+\frac{dT}{dt} = \frac{ \alpha c_w (W - T) + \beta (T_h - T)}{m_h c_h + c_w \alpha t} 
+\end{align*}
+Since we were able to solve for the water temperature $W(t)$ independently, we can simply plug our expression $W(t)$ into the above, to produce the full differential equation for the temperature of the hamster.
+\begin{align*}
+\frac{dT}{dt} &= \frac{ \alpha c_w \left( T_w + \frac{p_g}{c_w \alpha} \ln \left( \frac{M_0}{M_0 - \alpha t} \right) - T \right) + \beta (T_h - T)}{m_h c_h + c_w \alpha t} \\ \\
+&= \underbrace{ \frac{\alpha c_w T_w + \beta T_h + p_g  \ln \left( \frac{M_0}{M_0 - \alpha t} \right) }{m_h c_h + c_w \alpha t} }_{f(t)} - \underbrace{ \frac{\beta + \alpha c_w}{m_h c_h + c_w \alpha t} }_{g(t)} T 
+\end{align*}
+This differential equation is of the form $T' = f(t) - g(t) T$, re-writable in standard form as a linear non-homogeneous first order, non-constant coefficient ODE:
+\begin{align*}
+T' + g(t) T = f(t)
+\end{align*}
+This equation is exactly of the form of an integrating-factor problem. We multiply both sides of the ODE by an integrating factor $\mu(t)$ such that a product-rule emerges. By the standard process, let
+\begin{align*}
+\mu(t) = \exp \left[ \int g(t) dt \right] \\
+\end{align*}
+Where 
+\begin{align*}
+\int g(t) dt &= \int \frac{\beta + \alpha c_w}{m_h c_h + c_w \alpha t} dt  \\ \\
+&=  \frac{\beta + \alpha c_w}{c_w \alpha} \ln \left( m_h c_h + c_w \alpha t \right)   \\
+\end{align*}
+}
+\end{flushleft}
+
+
+\vspace{0.1in}
+
+
+\end{document}

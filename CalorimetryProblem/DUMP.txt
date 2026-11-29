@@ -1,0 +1,144 @@
+When we bring two bodies into a closed-system and allow them to reach thermal equilibrium, then the equilibrium temperature is given by (derived from conservation of energy $\Delta Q_1 = -\Delta Q_2 $)
+$$T_{eq} = \frac{m_1 c_1 T_1 + m_2 c_2 T_2}{m_1 c_1 + m_2 c_2}$$ \\
+Hence, when this system of hamster-and-ingested-water reaches equilibrium, the hamster's temperature will be
+$$T_h = \frac{M_h(t) C_h(t) T_h(t) + (\alpha t) m_w(t) W(t) }{ M_h(t) C_h(t) + \alpha t m_w(t)}$$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Your revised problem is much closer to a genuine optimization problem. However, there is a particularly interesting mathematical complication when we try to take the continuous limit of drinking infinitesimally small quantities of water: **the quadratic metabolic cost may vanish entirely.**
+
+I would first formulate the discrete problem, then modify it slightly to obtain a meaningful differential equation.
+
+## **1. Constructing the discrete model**
+
+Let \\(M=1000\text{ g}\\) denote the initial mass of water, and suppose that the hamster retains all the water it consumes.
+
+Define:
+
+- \\(E_n\\): metabolic energy after the \\(n\\)th drink.
+- \\(W_n\\): temperature of the remaining water after the \\(n\\)th drink.
+- \\(C_n=m_hc_h+n\alpha c_w\\): effective heat capacity of the hamster after the \\(n\\)th drink.
+- \\(t_n\\): time spent running between the \\(n\\)th and \\((n+1)\\)th drinks.
+
+Here, \\(c_h\\) and \\(c_w\\) are specific heat capacities.
+
+### **Running on the wheel**
+
+The hamster transfers \\(pt_n\\) joules of energy into the remaining water, bringing its temperature to
+
+\\[ W\_{n+1}=W_n+\frac{pt_n}{(M-n\alpha)c_w}. \\]
+
+### **Consuming water**
+
+Since the hamster has restored its natural body temperature following the previous drink, its new equilibrium temperature immediately after drinking is
+
+\\[ T\_{\mathrm{eq}}= \frac{C_nT_h+\alpha c_w W\_{n+1}} {C_n+\alpha c_w}. \\]
+
+Consequently, its temperature deviation is
+
+\\[ \Delta T_n= \frac{\alpha c_w(T_h-W\_{n+1})} {m_hc_h+(n+1)\alpha c_w}. \\]
+
+### **Metabolic energy**
+
+The hamster loses \\(pt_n\\) joules from running, gains \\(\kappa\alpha\\) joules from drinking, and expends \\(\beta(\Delta T_n)^2\\) joules restoring its temperature.
+
+Hence,
+
+\\[ \boxed{ \begin{aligned} E\_{n+1}={}&E_n-pt_n+\kappa\alpha\\\ &-\beta\left( \frac{\alpha c_w(T_h-W\_{n+1})} {m_hc_h+(n+1)\alpha c_w} \right)^2. \end{aligned} } \\]
+
+We have constructed a coupled system of difference equations. The objective is to maximize \\(E\_{M/\alpha}\\) by choosing the sequence of running durations \\(t_n\\).
+
+## **2. Converting to a differential equation**
+
+Rather than indexing by the number of drinks, let \\(x\\) denote the total mass of water consumed.
+
+We now have the continuous functions
+
+\\[ E=E(x),\qquad W=W(x),\qquad t=t(x). \\]
+
+The water temperature equation becomes
+
+\\[ \boxed{ \frac{dW}{dx}= \frac{p}{(M-x)c_w}\frac{dt}{dx} } \\]
+
+which is already a meaningful differential equation: as the tub empties, the same amount of running produces increasingly large temperature changes.
+
+For the metabolic energy equation, dividing the discrete energy change by \\(\alpha\\) gives
+
+\\[ \frac{\Delta E}{\alpha} = -p\frac{\Delta t}{\alpha} +\kappa -\beta\alpha \left( \frac{c_w(T_h-W)} {m_hc_h+(x+\alpha)c_w} \right)^2. \\]
+
+However, upon taking \\(\alpha\to0\\), the quadratic term vanishes, leaving
+
+\\[ \frac{dE}{dx}=\kappa-p\frac{dt}{dx}. \\]
+
+The hamster could avoid the modeled restoration cost entirely by taking infinitesimally small sips.
+
+## **3. A more interesting modification**
+
+Instead of requiring the hamster to immediately restore its body temperature after every sip, suppose that it continuously regulates its temperature at a metabolic power cost proportional to the square of its temperature deviation.
+
+That is,
+
+\\[ \boxed{P\_{\mathrm{reg}}=\beta(T_h-T)^2} \\]
+
+where \\(T=T(t)\\) is now the hamster's instantaneous body temperature and \\(\beta\\) has units of \\(\mathrm{W/K^2}\\).
+
+Furthermore, let:
+
+- \\(r(t)\\) be its rate of water consumption in grams per second.
+- \\(u(t)\in[0,1]\\) be the fraction of its available wheel power being used.
+- \\(x(t)\\) be the total mass of water consumed.
+- \\(E(t)\\) be its remaining metabolic energy.
+
+### **Differential equation for water mass**
+
+\\[ \boxed{\frac{dx}{dt}=r(t)} \\]
+
+### **Differential equation for water temperature**
+
+\\[ \boxed{ \frac{dW}{dt}= \frac{pu(t)}{(M-x)c_w} } \\]
+
+### **Differential equation for hamster temperature**
+
+By calorimetry, the incoming water contributes thermal power
+
+\\[ \frac{dQ}{dt}=r(t)c_w(W-T). \\]
+
+If the hamster can convert its regulation expenditure entirely into body heat (and we restrict it to temperatures below its natural body temperature), then
+
+\\[ \boxed{ \frac{dT}{dt}= \frac{r(t)c_w(W-T)+\beta(T_h-T)^2} {m_hc_h+xc_w} } \\]
+
+### **Differential equation for metabolic energy**
+
+\\[ \boxed{ \frac{dE}{dt}= \kappa r(t)-pu(t)-\beta(T_h-T)^2 } \\]
+
+## **4. The resulting optimization problem**
+
+We have a system of four coupled, nonlinear, first-order differential equations, subject to the initial conditions
+
+\\[ \begin{aligned} x(0)&=0,\\\ W(0)&=T_w,\\\ T(0)&=T_h,\\\ E(0)&=E_0. \end{aligned} \\]
+
+The objective is
+
+\\[ \boxed{\max\_{u,r} E(t_f)} \\]
+
+subject to
+
+\\[ x(t_f)=M. \\]
+
+You would also need to specify some additional constraints, such as a maximum drinking rate, a deadline for consuming the water, and whether the hamster must finish at its natural body temperature.
+
+There is an important conservation-of-energy caveat: if all metabolic expenditure becomes useful heat, and the hamster must finish at \\(T_h\\), the optimization again becomes degenerate. Introducing an efficiency loss, heat exchange with the environment, or a separate metabolic maintenance cost would resolve this. Your original quadratic restoration law would likewise need an explicit energy-loss model to be physically consistent.
+
+**This is now an optimal control problem**, a branch of applied mathematics concerned with optimizing the behavior of systems governed by differential equations. It is considerably more sophisticated than an ordinary calorimetry exercise, despite originating from relatively elementary calorimetric principles.
