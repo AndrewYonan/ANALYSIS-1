@@ -1,3 +1,27 @@
+
+
+
+
+We now enforce our initial condition $T(0) = T_h$:
+\begin{align*}
+T(0) &= \frac{1}{\left( m_h c_h \right)^2} \left[ m_h c_h p_g \left(\frac{M_0}{\alpha} \ln (M_0) \right) \right. \\
+&+ \left. \alpha c_w p_g \left(\frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right) + C_0 \right] = T_h  \\
+\end{align*}
+Hence 
+\begin{align*}
+C_0 &= T_h (m_h c_h)^2 - m_h c_h p_g \left(\frac{M_0}{\alpha} \ln M_0 \right) - \alpha c_w p_g \left(\frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right)  \\
+&= T_h (m_h c_h)^2 - m_h c_h p_g  \frac{M_0}{\alpha} \ln M_0 - c_w p_g  \frac{M_0^2}{2 \alpha} \ln (M_0) +  \frac{3 c_w p_g M_0^2}{ 4 \alpha}    \\
+\end{align*}
+
+
+
+
+
+***************
+
+
+
+
 Also by integration by parts, 
 \begin{align*}
 \int t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) dt &= \frac{1}{2} t^2 \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) - \frac{1}{2} \int \left( \frac{\alpha^2}{M_0} t^3 - \alpha t^2 \right) dt \\

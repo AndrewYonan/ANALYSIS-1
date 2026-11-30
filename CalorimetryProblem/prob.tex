@@ -8,7 +8,6 @@
 \usepackage{graphicx}
 \usepackage[normalem]{ulem}
 \usepackage{enumerate}
-\usepackage{xcolor}
 
 \DeclareMathOperator{\tr}{tr}
 
@@ -27,17 +26,17 @@ Andrew Yonan \\
 
 \vspace{0.5in}
 
-A hamster has mass $m_h$, heat capacity $c_h$, and initial temperature $T_h$. Its tub of water has $M_0$ grams of water initially, heat capacity $c_w$, and initial temperature $T_w$. The tub of water is connected to the hamster's spin wheel, so that it may heat the water up by running. Also connected to the tub is a straw, so that, while running, the hamster can drink water from the tank. Assume it drinks $\alpha$ grams of water per second. \\
+A hamster has mass $m_h$, specific heat capacity $c_h$, and initial temperature $T_h$. Its tub of water has $M_0$ grams of water initially, specific heat capacity $c_w$, and initial temperature $T_w$. The tub of water is connected to the hamster's spin wheel, so that it may heat the water up by running. Also connected to the tub is a straw, so that, while running, the hamster can drink water from the tub. Assume it drinks $\alpha$ grams of water per second, and that this water adds to the hamster's mass and effective heat capacity. \\
 \vspace{0.2in}
-Let $T(t)$ be the temperature of the hamster and $W(t)$ be the temperature of the water. While running, the hamster transfers $p_{g}$ watts of power to the water, and simultaneously expends $p_{e} = \alpha c_w (T_h - T(t))$ watts of power to regulate its internal body temperature. Assume that the power it expends on temperature regulation simply diffuses into its flesh to heat it up. \\
+Let $T(t)$ be the temperature of the hamster and $W(t)$ be the temperature of the water. While running, the hamster transfers $p_{g}$ watts of power to the water, and simultaneously generates $p_{e} = \alpha c_w (T_h - T(t))$ watts of power to regulate its internal body temperature (the farther off its temperature is from normal, the harder it works to restore it). Assume $p_e$ is transferred to the hamster's body, influencing its temperature. \\
 \vspace{0.2in}
-Determine the hamster's body temperature as a function of time. \\
+Find the hamster's body temperature at time $t$ for $0 \leq t < \frac{M_0}{\alpha}$ \\
 \vspace{0.2in}
 \textcolor{blue}{\textbf{Solution — } We first derive the temperature of the water $W(t)$ at time $t$. The mass of water in the tub at time $t$ is
 $$m_w(t) = M_0 - \alpha t$$
 and in the time interval $dt$, the hamster transfers 
 $$dQ = p_{g} dt$$
-jewels of energy to the water by running on the wheel. Hence, according to the energy-temperature relation ($\Delta Q = mc \Delta T$), we have \\
+joules of energy to the water by running on the wheel. Hence, according to the energy-temperature relation ($\Delta Q = mc \Delta T$), we have \\
 \begin{align*}
 dQ &= m_w(t) c_w dW \\
 p_{g} dt &= m_w(t) c_w dW \\
@@ -62,7 +61,7 @@ Enforcing the initial condition $W(0) = T_w$,
 \end{align*}
 We now find out how the hamster's temperature will change, using the fact that we now know the precise temperature of the water it's drinking.  \\
 \vspace{0.2in}
-At the moment the hamster has ingested $\alpha t$ grams of water, its effective mass-accounted heat capacity (taking its ingested water as adjoined mass) is
+At the moment the hamster has ingested $\alpha t$ grams of water, its heat capacity (taking its ingested water as adjoined mass) is
 $$C_h(t) = m_h c_h + \alpha c_w t$$
 In a small time interval $dt$, the hamster's drinking adds $\alpha dt$ grams of water to its system.  Because this is an infinitesimal amount of water, we can assume it reaches equilibrium temperature instantaneously—that is, it becomes the temperature of the hamster instantly and releases the following energy into the hamster's system (applying $\Delta Q = mc \Delta T$): 
 \begin{align*}
@@ -73,7 +72,7 @@ While it's running on the wheel, the hamster is also expending $p_{e} = \alpha c
 \begin{align*}
 dQ_{reg} &= \alpha c_w (T_h - T) dt \\
 \end{align*}
-jewels of energy. Both the energy contributions from the temperature regulation mechanism and from the ingested water are combining in a small time step to produce a small change in the hamster's temperature, $dT$:
+joules of energy. Both the energy contributions from the temperature regulation mechanism and from the ingested water are combining in a small time step to produce a small change in the hamster's temperature, $dT$:
 \begin{align*}
 dQ_{drink} + dQ_{reg} &= C_h(t) dT  \\ \\
 \alpha c_w (W - T) dt + \alpha c_w (T_h - T) dt &= (m_h c_h + \alpha c_w t) dT  \\ \\
@@ -143,16 +142,41 @@ T(t) &= \frac{1}{\left( m_h c_h + \alpha c_w t \right)^2} \left[ m_h c_h \alpha 
 &+ \left. m_h c_h p_g \left( t \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) + \frac{M_0}{\alpha} \ln (M_0 - \alpha t) + t \right) \right.  \\
 &+ \left. \alpha c_w p_g \left( \frac{1}{2} t^2 \ln  \left( \frac{M_0}{M_0 - \alpha t} \right) + \frac{M_0^2}{2 \alpha^2} \ln (M_0 - \alpha t) - \frac{M_0}{\alpha^2} (M_0 - \alpha t) + \frac{1}{4 \alpha^2} (M_0 - \alpha t)^2    \right) + C_0 \right]  \\
 \end{align*}
-We now enforce our initial condition $T(0) = T_h$:
+For $t < \frac{M_0}{\alpha}$. We now enforce our initial condition $T(0) = T_h$:
 \begin{align*}
 T(0) &= \frac{1}{\left( m_h c_h \right)^2} \left[ m_h c_h p_g \left(\frac{M_0}{\alpha} \ln (M_0) \right) \right. \\
-&+ \left. \alpha c_w p_g \left( + \frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right) + C_0 \right] = T_h  \\
+&+ \left. \alpha c_w p_g \left(\frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right) + C_0 \right] = T_h  \\
 \end{align*}
 Hence 
 \begin{align*}
-T(0) &= \frac{1}{\left( m_h c_h \right)^2} \left[ m_h c_h p_g \left(\frac{M_0}{\alpha} \ln (M_0) \right) \right. \\
-&+ \left. \alpha c_w p_g \left( + \frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right) + C_0 \right] = T_h  \\
+C_0 &= T_h (m_h c_h)^2 - m_h c_h p_g \left(\frac{M_0}{\alpha} \ln M_0 \right) - \alpha c_w p_g \left(\frac{M_0^2}{2 \alpha^2} \ln (M_0) - \frac{M_0^2}{\alpha^2} + \frac{1}{4 \alpha^2} M_0^2    \right)  \\
+&= T_h (m_h c_h)^2 - m_h c_h p_g  \frac{M_0}{\alpha} \ln M_0 - c_w p_g  \frac{M_0^2}{2 \alpha} \ln M_0 +  \frac{3 c_w p_g M_0^2}{ 4 \alpha}    \\
 \end{align*}
+Plugging $C_0$ into $T(t)$ and combining the logarithms from $C_0$ with the logarithms from $T(t)$, we get
+\begin{align*}
+T(t) = \frac{1}{\left( m_h c_h + \alpha c_w t \right)^2} & \left[ m_h c_h \alpha c_w (T_h + T_w) t +  \frac{1}{2} (\alpha c_w)^2 (T_h + T_w) t^2 \right. \\
+& + t \ln \left( \frac{M_0}{M_0 - \alpha t} \right) \left( m_h c_h p_g + \frac{\alpha c_w p_g}{2} t \right) \\
+& + \frac{m_h c_h p_g M_0}{\alpha} \ln \left( \frac{M_0 - \alpha t}{M_0} \right) + \frac{c_w p_g M_0^2}{2\alpha} \ln \left( \frac{M_0 - \alpha t}{M_0} \right) \\
+& - \frac{c_w p_g M_0}{\alpha} (M_0 - \alpha t) + \frac{c_w p_g}{4 \alpha} (M_0 - \alpha t)^2 \\
+& + \left. m_h c_h p_g t + T_h(m_h c_h)^2 + \frac{3 c_w p_g M_0^2}{4\alpha} \right]
+\end{align*}
+We apply $\ln(1 / u) = - \ln(u)$ to some of the logarithms and factor the single repeated logarithm out. We also expand the last two lines of the equation, canceling out a pair of $\frac{3 c_w p_g M_0^2}{4 \alpha}$. We are left with
+\begin{align*}
+T(t) = \frac{1}{\left( m_h c_h + \alpha c_w t \right)^2} & \left[ m_h c_h \alpha c_w (T_h + T_w) t +  \frac{1}{2} (\alpha c_w)^2 (T_h + T_w) t^2 \right. \\
+& + \ln \left( \frac{M_0}{M_0 - \alpha t} \right) \left( m_h c_h p_gt + \frac{\alpha c_w p_g}{2} t^2 - \frac{2 m_h c_h p_g M_0 + c_w p_g M_0^2}{2\alpha}) \right) \\
+& +  \left. m_h c_h p_g t + T_h(m_h c_h)^2 + \frac{c_w p_g M_0}{2} t + \frac{c_w p_g \alpha}{4} t^2 \right] \\
+\end{align*}
+Collecting linear and quadratic terms, and putting the constant term in front, we get our final solution for $0 \leq t < \frac{M_0}{\alpha}$
+\[
+\boxed{
+\begin{aligned}
+T(t) = \frac{1}{\left( m_h c_h + \alpha c_w t \right)^2} & \left[ \vphantom{\frac{1}{1}} T_h(m_h c_h)^2 \right. \\
+& + \left( \vphantom{\frac{1}{1}} m_h c_h \alpha c_w (T_h + T_w) + m_h c_h p_g + \frac{c_w p_g M_0}{2} \right) t  \\
+& + \left( \frac{1}{2} (\alpha c_w)^2 (T_h + T_w) + \frac{c_w p_g \alpha}{4} \right) t^2 \\
+& +  \left. \ln \left( \frac{M_0}{M_0 - \alpha t} \right) \left( m_h c_h p_gt + \frac{\alpha c_w p_g}{2} t^2 - \frac{2 m_h c_h p_g M_0 + c_w p_g M_0^2}{2\alpha} \right) \right] \\
+\end{aligned}
+}
+\]
 }
 \end{flushleft}
 
