@@ -62,7 +62,7 @@ L_n &= \int_{-1}^1 s P_n(s) P_{n-1}(s) \ ds \\
 $$(n+1) P_{n+1}(x) - (2n+1)x P_n(x) +nP_{n-1}(x) = 0.$$
 \underline{\emph{Hint:}} You may assume that there are real sequences $\alpha_n$ and $\beta_n$ such that
 $$xP_n(x) = \alpha_n P_{n+1}(x) + \beta_n P_{n-1}(x)$$
-for every $x \in \mathbb{R}$ and $n \in\mathbb{N}$ and use the result of part (a). \\ \\ \textcolor{blue}{\textbf{Solution} — Since we chose to use Bonnet's formula in part a, we now establish the truth of Bonnet's formula independently of part a. All we need is Rodrigue's formula:
+for every $x \in \mathbb{R}$ and $n \in\mathbb{N}$ and use the result of part (a). \\ \\ \textcolor{blue}{\textbf{Solution} — Since we chose to use Bonnet's formula in part a, we now establish the truth of Bonnet's formula independently of part a (to avoid circular reasoning). All we need is Rodrigues' formula:
 \begin{align*}
 P_n(s) = \frac{1}{2^n n!} \frac{d^n}{ds^n} (s^2 - 1)^n
 \end{align*}
@@ -77,10 +77,42 @@ $$(fg)^{(n)} = \sum_{k=0}^n \binom{n}{k} f^{(n-k)} g^{(k)}$$
 From this, we get
 \begin{align*}
 (s f(s) )^{(n)} &= \sum_{k=0}^n \binom{n}{k} \left( \frac{d^{n-k}}{ds^{n-k}} s \right) f^{(k)} \\ \\
-&= \binom{n}{n-1} f^{(n-1)} (s) + \binom{n}{n} s f^{(n)}(s) \\ \\
-&= n f^{(n-1)} (s) + s f^{(n)}(s) \\
+&= \binom{n}{n-1} f^{(n-1)} (s) + \binom{n}{n} s f^{(n)}(s) \;\;\;\; \text{(All terms for $k \leq n - 2$ vanish)} \\ \\
+&= n f^{(n-1)} (s) + \underbrace{s f^{(n)}(s) }_{} \\
 \end{align*}
-All terms for $k \leq n - 2$ vanish
+Rearranging the equality we just established, this now gives us the following identity (the ability to bring an $s$ inside an $n$th-order differential operator):
+\begin{align*}
+s \frac{d^n}{ds^n} f(s) = \frac{d^n}{ds^n} (s f(s)) - n \frac{d^{n-1}}{ds^{n-1}} f(s)
+\end{align*}
+Hence we can replace the factor
+$$s \frac{d^n}{ds^n} (s^2 - 1)^n$$
+With
+$$\frac{d^n}{ds^n} \left( \vphantom{\frac{1}{1}} s (s^2 - 1)^n \right) - n \frac{d^{n-1}}{ds^{n-1}} \left( \vphantom{\frac{1}{1}} (s^2 - 1)^n \right) $$
+in our original equation. \\ 
+\begin{align*} 
+& \frac{(n+1) }{2^{n+1} (n+1)!} \frac{d^{n+1}}{ds^{n+1}} (s^2 - 1)^{n+1} \\ 
+& \;\;\;\;\; -  \frac{(2n+1)}{2^n n!} \left[ \frac{d^n}{ds^n} \left( \vphantom{\frac{1}{1}} s (s^2 - 1)^n \right) - n \frac{d^{n-1}}{ds^{n-1}} \left( \vphantom{\frac{1}{1}} (s^2 - 1)^n \right) \right] \\
+& \;\;\;\;\; + \frac{n}{2^{n-1} (n-1)!} \frac{d^{n-1}}{ds^{n-1}} (s^2-1)^{n-1} \\
+\end{align*}
+Since every term is now a constant-coefficient times a derivative, we can pull a $d^{n-1} / ds^{n-1}$ operator out of the whole thing.
+\begin{align*} 
+&= \frac{d^{n-1}}{ds^{n-1}} \left[ \frac{(n+1) }{2^{n+1} (n+1)!} \frac{d^{2}}{ds^{2}} (s^2 - 1)^{n+1} \right. \\ 
+& \;\;\;\;\; -  \frac{(2n+1)}{2^n n!} \left( \frac{d}{ds} \left( \vphantom{\frac{1}{1}} s (s^2 - 1)^n \right) - n (s^2 - 1)^n \right) \\
+& \left. \;\;\;\;\; + \frac{n}{2^{n-1} (n-1)!}(s^2-1)^{n-1} \right] \\
+\end{align*}
+\begin{align*}
+ \frac{d^{2}}{ds^{2}} (s^2 - 1)^{n+1} = 2(n+1) (s^2-1)^{n-1} \left[ \vphantom{\frac{1}{1}}(s^2 - 1) + 2ns^2 \right]
+\end{align*}
+And
+\begin{align*}
+\frac{d}{ds} s (s^2 - 1)^n = (s^2 - 1)^n + 2ns^2 (s^2 - 1)^{n-1}
+\end{align*}
+Our main equation becomes
+\begin{align*} 
+& \frac{d^{n-1}}{ds^{n-1}} \left[ \frac{(n+1) }{2^{n+1} (n+1)!} 2(n+1) (s^2-1)^{n-1} \left[ \vphantom{\frac{1}{1}}(s^2 - 1) + 2ns^2 \right] \right. \\ 
+& \;\;\;\;\; -  \frac{(2n+1)}{2^n n!} \left( \vphantom{\frac{1}{1}} (s^2 - 1)^n + 2ns^2 (s^2 - 1)^{n-1} - n (s^2 - 1)^n \right) \\
+& \left. \;\;\;\;\; + \frac{n}{2^{n-1} (n-1)!}(s^2-1)^{n-1} \right] \\
+\end{align*}
 }
 \end{enumerate}
 
