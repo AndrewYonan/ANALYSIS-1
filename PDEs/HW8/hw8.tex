@@ -1,0 +1,152 @@
+
+\documentclass[12pt]{article}
+\pagestyle{empty} \topmargin -0.5in \textheight 9in \textwidth 6.5in
+\oddsidemargin -0in
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[normalem]{ulem}
+\usepackage{enumerate}
+\usepackage{gensymb}
+\usepackage{xcolor}
+
+\DeclareMathOperator{\tr}{tr}
+
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+
+\textcolor{blue}{\textbf{NAME: Andrew Yonan}}\\
+\textbf{Department of Applied Mathematics and Statistics}
+
+\textbf{COLORADO SCHOOL OF MINES}\\
+
+
+MATH $455$: Partial Differential Equations
+\end{flushleft}
+
+\vspace{0.1in}
+
+\begin{center}
+{\bf Assignment \#8 - Even More Problems in Higher Dimensions} \\
+Due Tuesday, December 8, 2026 \\
+\end{center}
+
+\vspace{0.1in}
+
+\noindent $\textbf{1}$. (12 points)
+Let $P_n(x)$ denote the $n$th order Legendre polynomial and recall
+$$I_n = \int_{-1}^1 P_n(s)^2 \ ds = \frac{2}{2n+1}$$
+with
+$$L_n = \int_{-1}^1 s P_n(s) P_{n-1}(s) \ ds.$$ 
+\begin{enumerate}[(a)]
+\item Using our work from class, show that 
+$$L_n = \frac{2n}{(2n-1)(2n+1)}.$$ \\ \textcolor{blue}{\textbf{Solution} — 
+We apply Bonnet's recurrence relation (which will be proven in the next problem) to rewrite $s P_n(s)$:
+\begin{align*}
+& (n+1) P_{n+1}(s) - (2n+1)s P_n(s) +nP_{n-1}(s) = 0 \\ \\
+\implies& s P_n (s) = \frac{1}{2n + 1} \left( \vphantom{\frac{1}{1}} (n+1) P_{n+1}(s) + n P_{n-1} (s) \right) \\
+\end{align*}
+Applying this substitution,
+\begin{align*}
+L_n &= \int_{-1}^1 s P_n(s) P_{n-1}(s) \ ds \\ 
+&= \frac{1}{2n + 1} \int_{-1}^1 \left( \vphantom{\frac{1}{1}} (n+1) P_{n+1}(s) + n P_{n-1} (s) \right) P_{n-1}(s) \ ds \\ 
+&= \frac{n+1}{2n + 1} \underbrace {\int_{-1}^1 P_{n-1}(s) P_{n+1} (s) ds }_{0} + \frac{n}{2n + 1}  \underbrace{ \int_{-1}^{1} P_{n-1}^2 (s) ds }_{I_{n-1}} \\
+&= \frac{n}{2n + 1} \left( \frac{2}{2(n-1) + 1} \right) \\
+&= \frac{2n}{(2n - 1)(2n + 1)}
+\end{align*}
+}
+
+\item Prove the recurrence relation
+$$(n+1) P_{n+1}(x) - (2n+1)x P_n(x) +nP_{n-1}(x) = 0.$$
+\underline{\emph{Hint:}} You may assume that there are real sequences $\alpha_n$ and $\beta_n$ such that
+$$xP_n(x) = \alpha_n P_{n+1}(x) + \beta_n P_{n-1}(x)$$
+for every $x \in \mathbb{R}$ and $n \in\mathbb{N}$ and use the result of part (a). \\ \\ \textcolor{blue}{\textbf{Solution} — Since we chose to use Bonnet's formula in part a, we now establish the truth of Bonnet's formula independently of part a. All we need is Rodrigue's formula:
+\begin{align*}
+P_n(s) = \frac{1}{2^n n!} \frac{d^n}{ds^n} (s^2 - 1)^n
+\end{align*}
+Consider the quantity 
+$$(n+1) P_{n+1}(s) - (2n+1)s P_n(s) +nP_{n-1}(s)$$
+\begin{align*} 
+&=\frac{(n+1) }{2^{n+1} (n+1)!} \frac{d^{n+1}}{ds^{n+1}} (s^2 - 1)^{n+1} -  \frac{(2n+1) s}{2^n n!} \frac{d^n}{ds^n} (s^2 - 1)^n + \frac{n}{2^{n-1} (n-1)!} \frac{d^{n-1}}{ds^{n-1}} (s^2-1)^{n-1} \\
+\end{align*}
+We can almost factor out the operator $d^{n-1} / ds^{n-1}$, if not for the $s$ in the second term. We can't just bring a non-differentiated $s$ inside a differentiated term. However, we find out a way to do it anyways: \\ \\
+Note the general Leibniz rule
+$$(fg)^{(n)} = \sum_{k=0}^n \binom{n}{k} f^{(n-k)} g^{(k)}$$
+From this, we get
+\begin{align*}
+(s f(s) )^{(n)} &= \sum_{k=0}^n \binom{n}{k} \left( \frac{d^{n-k}}{ds^{n-k}} s \right) f^{(k)} \\ \\
+&= \binom{n}{n-1} f^{(n-1)} (s) + \binom{n}{n} s f^{(n)}(s) \\ \\
+&= n f^{(n-1)} (s) + s f^{(n)}(s) \\
+\end{align*}
+All terms for $k \leq n - 2$ vanish
+}
+\end{enumerate}
+
+\vspace{0.3in}
+
+\noindent $\textbf{2}$. (14 points) Let $a > 0$ be given. Find the solution of Laplace's equation in three dimensions on the ball
+$$B = \{ (x,y,z) : x^2 + y^2 + z^2 < a^2\}$$
+with
+$$u(x,y,z) = \cos^2(\theta)$$
+on the boundary where $\theta$ is the polar angle (i.e., $z = r\cos\theta$). Begin by writing down the general solution that we computed in class.
+
+\noindent\emph{\underline{Note:}} As $P_2(x) = \frac{1}{2} (3x^2 - 1)$, we have for every $n \in \mathbb{N}$
+$$ x^2 = \frac{1}{3} \left ( 2P_2(x) + 1 \right ) = \frac{2}{3}P_2(x) + \frac{1}{3}P_0(x) .$$ \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+
+\vspace{0.3in}
+
+
+\noindent $\textbf{3}$. (24 points) Let $a > 0$ and $U_0, U_B > 0$ be given. We will find the radial solution $u(t,r)$ of the heat equation in three-dimensions on the ball (in spherical coordinates)
+$$B = \{ (r, \theta, \phi) : 0 \leq r < a, 0 \leq \phi \leq 2\pi, 0 \leq \theta \leq \pi \}$$
+with
+$u(t,a) = U_B$
+for $t \geq 0$
+and
+$u(0, r) = U_0$
+for all $0 \leq r < a$.
+\begin{enumerate}[(a)]
+\item Write down the heat equation with $k > 0$ in spherical coordinates. Then, write down the reduced PDE that $u(t,r)$ satisfies. \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+\item We can't use separation of variables if the BC is inhomogeneous. So, first find an equilibrium solution $u_\infty(r)$ that satisfies the latter PDE from part (a), the boundary condition, and the condition $\lim_{r \to 0} |u_\infty(r)| <\infty$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+\item Let $v(t,r) = u(t,r) - u_\infty(r)$ and write down the PDE, BC, and IC that $v$ satisfies. \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+\item Using separation of variables with $v(t,r) = T(t) R(r)$, find the general solution for $v(t,r)$. In order to solve the $R(r)$ problem, you will need to change variables by letting
+$$R(r) = r^{-1}w(r)$$
+with $w(0) = 0$ and solve for the unknown function $w(r)$. Once you find the general solution by using superposition, do not solve for the Fourier coefficients. \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+\item The Fourier coefficients in $v(t,r)$ are
+$$B_n = 2a \frac{(-1)^{n+1}}{n\pi} (U_0 - U_B).$$
+Use this to write down the solution for  $u(t,r)$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+\item Consider an egg to be a homogenous ball of radius $\pi$ cm.
+Initially, the egg has temperature $20^\circ$C, but it is placed into a pot of boiling water, which is continuously maintained at a temperature of $100^\circ$C.
+Assuming that the associated diffusion constant is $k = 6 \times 10^{-3}$ cm$^2$/sec, determine how long it takes for the center of the egg to reach $50^\circ$C.
+To do this, you must approximate $u(t,0)$ by the first term in the Fourier series expansion and use $\displaystyle \lim_{r \to 0} \frac{\sin(r)}{r} = 1$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+\end{enumerate}
+
+\vspace{0.3in}
+
+
+\noindent \textbf{Extra Credit}. (0-5-10\% on Midterm)
+Let $a > 0$ be given. Use spherical harmonics to find the solution of Laplace's equation $u(r,\theta,\phi)$ in three dimensions in the exterior of the ball, namely
+$$\Omega = \{ (r, \theta, \phi) : r > a, 0 \leq \phi \leq 2\pi, 0 \leq \theta \leq \pi \}$$
+with
+$$u(a, \theta,\phi) = \sin^2(\theta) $$
+on the boundary where $\theta$ is the polar angle (i.e., $z = r\cos\theta$). In particular, your solution must satisfy
+$$\lim_{r\to\infty} | u(r,\theta, \phi) | = 0$$
+for all $0 \leq \phi < 2\pi, 0 \leq \theta \leq \pi$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
+A}
+
+\end{document}
