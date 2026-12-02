@@ -1,0 +1,5 @@
+\begin{align*} 
+&= \frac{d^{n-1}}{ds^{n-1}} \left[ \frac{(n+1) }{2^{n+1} (n+1)!} \frac{d^{2}}{ds^{2}} (s^2 - 1)^{n+1} \right. \\ 
+& \;\;\;\;\; -  \frac{(2n+1)}{2^n n!} \left( \frac{d}{ds} \left( \vphantom{\frac{1}{1}} s (s^2 - 1)^n \right) - n (s^2 - 1)^n \right) \\
+& \left. \;\;\;\;\; + \frac{n}{2^{n-1} (n-1)!}(s^2-1)^{n-1} \right] \\
+\end{align*}
