@@ -173,7 +173,7 @@ causing $\nu = m^2$ for $m \in \mathbb{N} \cup \{ 0 \}$. Then our $\Theta$ equat
 \begin{align*}
 \Theta'' + \cot \theta \Theta' + \left[ \lambda (\lambda + 1) - \frac{m^2}{\sin^2 \theta} \right] \Theta  = 0
 \end{align*}
-To find the solution to this, we transform to independent variable $s = \cos \theta$. Let $V(s)$ be $\Theta(\theta)$ expressed in $s$. That is, let $V(s) = V(\cos \theta) = \Theta(\theta)$. Then
+To find the solution to this, we transform to independent variable $s = \cos \theta$. Since $0 \leq \theta \leq \pi$, then $-1 \leq s \leq 1$. Let $V(s)$ be $\Theta(\theta)$ expressed in $s$. That is, let $V(s) = V(\cos \theta) = \Theta(\theta)$. Then
 \begin{align*}
 \Theta'(\theta) &= -\sin \theta V'(s) \\
 \Theta''(\theta) &=\sin^2 \theta V''(s)  -\cos \theta V'(s)  \\
@@ -183,10 +183,27 @@ The equation becomes
 \sin^2 \theta V''(s) -\cos \theta V'(s) - \cos \theta V'(s) + \left[ \lambda (\lambda + 1) - \frac{m^2}{\sin^2 \theta} \right] V(s)  &= 0 \\ \\
 (1 - s^2) V''(s) - 2s V'(s) + \left[ \lambda (\lambda + 1) - \frac{m^2}{1 - s^2} \right] V(s) &= 0 \\
 \end{align*}
-Which is the Legendre equation. Restricting solutions to axisymmetric ones (no $\phi$ dependence $\implies m =0$), then this reduces to \\
+Restricting solutions to axisymmetric ones (no $\phi$ dependence $\implies m =0 \implies$ the $\phi$ solution mode is a constant), then this reduces to the Legendre equation (re-notating $\lambda \implies n$ and $V(s) \implies P(s)$): \\
 \begin{align*} 
-(1 - s^2) V''(s) - 2s V'(s) + \lambda (\lambda + 1) V(s) &= 0 \\
+(1 - s^2) P''(s) - 2s P'(s) + n(n + 1) P(s) &= 0 \\
 \end{align*}
+Which has solution modes $P_n(s)$ where $P_n$ is the $n$th order Legendre polynomial for $n \geq 0$ (can be derived with the method of Frobenius). Note that bounded solutions only exist for $\lambda = n$ for $n \in \mathbb{N}$. \\ \\
+Taking all of this together, the general axisymmetric ($m = 0$) solution of Laplace's equation in spherical coordinates is \\
+$$u(r, \theta) = \sum_{n = 0}^{\infty} P_n(\cos \theta) \left( \vphantom{\frac{1}{1}} Ar^n + Br^{-n-1} \right) $$ \\
+Since our domain is the interior of the sphere $x^2 + y^2 + z^2 = a^2$, this includes $r = 0$, at which the $Br^{-n-1}$ term diverges. We remove this term because we are only looking for bounded solutions. Hence, our general solution is 
+$$\boxed{u(r, \theta) = \sum_{n = 0}^{\infty} A_n r^n P_n(\cos \theta)}$$ \\
+We now enforce the boundary condition $u(x,y,z) = \cos^2 \theta$ on the boundary of the ball. In spherical coordinates, this means $u(a) = \cos^2 \theta$:
+\begin{align*}
+u(a, \theta) &= \sum_{n = 0}^{\infty} A_n a^n P_n(\cos \theta) = \cos^2 \theta
+\end{align*}
+Since we can't read off the $A_n$ coefficients like Fourier series coefficients, we fall back on the general method of isolating $A_n$ for a fixed $n$ by exploiting the orthogonality of the Legendre polynomials. Let's multiply both sides by $P_m(\cos \theta)$.
+\begin{align*}
+\sum_{n = 0}^{\infty} A_n a^n P_m (\cos \theta) P_n(\cos \theta) = P_m (\cos \theta)\cos^2 \theta \\
+\end{align*}
+Note that by orthogonality,
+$$\int_{-1}^{1} P_m (s) P_n(s) ds = \begin{cases} 0 \;\;\;\; \text{if $m \neq n$} \\ \frac{2}{2m+1} \;\;\;\; \text{if $m = n$} \end{cases}$$ \\
+If we let $s = \cos \theta$, then $ds = -\sin \theta d \theta$ and we have  \\
+$$\int_{0}^{\pi} P_m (\cos \theta) P_n(\cos \theta) \sin \theta d \theta = \begin{cases} 0 \;\;\;\; \text{if $m \neq n$} \\ \frac{2}{2m+1} \;\;\;\; \text{if $m = n$} \end{cases}$$ \\
 }
 
 
