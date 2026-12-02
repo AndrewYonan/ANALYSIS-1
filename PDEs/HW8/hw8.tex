@@ -62,7 +62,7 @@ L_n &= \int_{-1}^1 s P_n(s) P_{n-1}(s) \ ds \\
 $$(n+1) P_{n+1}(x) - (2n+1)x P_n(x) +nP_{n-1}(x) = 0.$$
 \underline{\emph{Hint:}} You may assume that there are real sequences $\alpha_n$ and $\beta_n$ such that
 $$xP_n(x) = \alpha_n P_{n+1}(x) + \beta_n P_{n-1}(x)$$
-for every $x \in \mathbb{R}$ and $n \in\mathbb{N}$ and use the result of part (a). \\ \\ \textcolor{blue}{\textbf{Solution} — Since we chose to use Bonnet's formula in part a, we must now establish the truth of Bonnet's formula independently of part a (to avoid circular reasoning). All we need is Rodrigues' formula:
+for every $x \in \mathbb{R}$ and $n \in\mathbb{N}$ and use the result of part (a). \\ \\ \textcolor{blue}{\textbf{Solution} — Since we chose to use Bonnet's formula in part a, we must now establish the truth of Bonnet's formula independently of part a (to avoid circular reasoning). We show that Rodrigues' formula implies Bonnet's recurrence:
 \begin{align*}
 P_n(s) = \frac{1}{2^n n!} \frac{d^n}{ds^n} (s^2 - 1)^n \\
 \end{align*}
@@ -119,7 +119,7 @@ The inner part simplifies to $2n^2 (1 + h_1 - s^2)$, which in turn is
 \begin{align*}
 2n^2 (1 + (s^2 - 1) - s^2) = 0
 \end{align*}
-Hence the entire expression is $0$, and we've established that Bonnet's recurrence is, in fact, equal to $0$:
+Hence the entire expression is $0$, and we've established that our quantity of interest is, in fact, equal to $0$ (yielding Bonnet's recurrence):
 $$\boxed{(n+1) P_{n+1}(s) - (2n+1)s P_n(s) +nP_{n-1}(s) = 0}$$
 }
 \end{enumerate}
@@ -133,8 +133,61 @@ $$u(x,y,z) = \cos^2(\theta)$$
 on the boundary where $\theta$ is the polar angle (i.e., $z = r\cos\theta$). Begin by writing down the general solution that we computed in class.
 
 \noindent\emph{\underline{Note:}} As $P_2(x) = \frac{1}{2} (3x^2 - 1)$, we have for every $n \in \mathbb{N}$
-$$ x^2 = \frac{1}{3} \left ( 2P_2(x) + 1 \right ) = \frac{2}{3}P_2(x) + \frac{1}{3}P_0(x) .$$ \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+$$ x^2 = \frac{1}{3} \left ( 2P_2(x) + 1 \right ) = \frac{2}{3}P_2(x) + \frac{1}{3}P_0(x) .$$ \\ \\ \textcolor{blue}{\textbf{Solution} — Because we're analyzing Laplace's equation on a ball, we consider Laplace's equation ($\Delta u = 0$) in spherical coordinates: \\
+$$u_{rr} + \frac{2}{r} u_r + \frac{1}{r^2} \left( u_{\theta \theta} + \cot( \theta) u_{\theta} + \frac{1}{\sin^2 \theta} u_{\phi \phi} \right) = 0$$  \\
+Assuming the solution takes a radial-angular-separated form, we substitute $u(r, \theta, \phi) = R(r) Y(\theta, \phi)$ and get
+$$R'' Y + \frac{2}{r} R' Y + \frac{R}{r^2} \left( Y_{\theta \theta} + \cot( \theta) Y_{\theta} + \frac{1}{\sin^2 \theta} Y_{\phi \phi} \right)$$
+Multiplying by $r^2 / (RY)$, we get
+$$\underbrace { r^2 \frac{R''}{R} + 2r \frac{R'}{R}}_{F(r)} + \underbrace{ \frac{1}{Y} \left( Y_{\theta \theta} + \cot( \theta) Y_{\theta} + \frac{1}{\sin^2 \theta} Y_{\phi \phi} \right)}_{G(\theta, \phi)} = 0$$
+We effectively have $F(r) = -G(\theta, \phi)$, which, since we assume the equation holds for all $r, \theta, \phi$, must both be constants (for future convenience, call this constant $\lambda (\lambda + 1)$):
+$$r^2 \frac{R''}{R} + 2r \frac{R'}{R}= -\frac{1}{Y} \left( Y_{\theta \theta} + \cot( \theta) Y_{\theta} + \frac{1}{\sin^2 \theta} Y_{\phi \phi} \right) = \lambda (\lambda + 1)$$
+Hence
+$$r^2 R'' + 2r R' - \lambda(\lambda + 1) R = 0$$
+Which is of Euler's form (pairs of matching variable powers and derivative orders). Assume $R(r)$ is of the form $r^{\alpha}$, and we get
+\begin{align*}
+0 &= \alpha (\alpha - 1) r^\alpha + 2\alpha r^{\alpha} - \lambda(\lambda + 1) r^{\alpha} \\
+&= \alpha (\alpha - 1) + 2\alpha  - \lambda(\lambda + 1) \\
+&= \alpha^2 - \lambda^2 + \alpha - \lambda \\
+&= (\alpha - \lambda)(\alpha + \lambda) + \alpha - \lambda \\
+&= (\alpha - \lambda)(\alpha + \lambda + 1) \\
+&\implies \alpha = \lambda \;\;\; \text{OR} \;\;\; \alpha = -(\lambda + 1)
+\end{align*}
+Hence the general radial solution is 
+$$R(r) = A r^{\lambda} + B r^{-\lambda - 1}$$
+For $\lambda \neq -1/2$ (otherwise the two components of this solution become linearly dependent). We now find the general angular solution. From our separated equation, we get the angular equation 
+$$Y_{\theta \theta} + \cot( \theta) Y_{\theta} + \frac{1}{\sin^2 \theta} Y_{\phi \phi} + \lambda(\lambda + 1) Y = 0$$ \\
+We can apply separation of variables yet again to the angular equation, assuming the solution takes the separated form $Y(\theta, \phi) = \Theta(\theta) \Phi(\phi)$. Then
+$$\Theta'' \Phi + \cot \theta \Theta' \Phi + \frac{1}{\sin^2 \theta} \Theta \Phi'' + \lambda (\lambda + 1) \Theta \Phi = 0$$ \\
+Multiplying by $\sin^2 \theta / (\Theta \Phi)$, and separating by constant $\nu$, we get \\
+\begin{align*}
+& \sin^2 \theta \frac{\Theta''}{\Theta} + \sin \theta \cos \theta \frac{\Theta'}{\Theta} + \frac{\Phi''}{\Phi} + \lambda (\lambda + 1) \sin^2 \theta = 0 \\ \\
+\implies& \sin^2 \theta \frac{\Theta''}{\Theta} + \sin \theta \cos \theta \frac{\Theta'}{\Theta} + \lambda (\lambda + 1) \sin^2 \theta = -\frac{\Phi''}{\Phi} = \nu \\ \\
+\end{align*}
+Hence we get two angular equations:
+$$\sin^2 \theta \Theta'' + \sin \theta \cos \theta \Theta' + \left[ \vphantom{\frac{1}{1}}\lambda (\lambda + 1) \sin^2 \theta - \nu \right] \Theta  = 0$$
+and
+$$\Phi '' + \nu \Phi = 0$$
+From a previous derivation in HW7 problem 2a, an equation of the form $\Phi'' + \nu \Phi = 0$, when $2\pi$-periodicity of solutions is enforced, this restricts the general solution to integer frequencies:
+$$\Phi(\phi) = C_0 \cos( m \phi) + C_1 \sin(m\phi)$$ \\
+causing $\nu = m^2$ for $m \in \mathbb{N} \cup \{ 0 \}$. Then our $\Theta$ equation (divided by $\sin^2 \theta$) becomes:
+\begin{align*}
+\Theta'' + \cot \theta \Theta' + \left[ \lambda (\lambda + 1) - \frac{m^2}{\sin^2 \theta} \right] \Theta  = 0
+\end{align*}
+To find the solution to this, we transform to independent variable $s = \cos \theta$. Let $V(s)$ be $\Theta(\theta)$ expressed in $s$. That is, let $V(s) = V(\cos \theta) = \Theta(\theta)$. Then
+\begin{align*}
+\Theta'(\theta) &= -\sin \theta V'(s) \\
+\Theta''(\theta) &=\sin^2 \theta V''(s)  -\cos \theta V'(s)  \\
+\end{align*}
+The equation becomes
+\begin{align*}
+\sin^2 \theta V''(s) -\cos \theta V'(s) - \cos \theta V'(s) + \left[ \lambda (\lambda + 1) - \frac{m^2}{\sin^2 \theta} \right] V(s)  &= 0 \\ \\
+(1 - s^2) V''(s) - 2s V'(s) + \left[ \lambda (\lambda + 1) - \frac{m^2}{1 - s^2} \right] V(s) &= 0 \\
+\end{align*}
+Which is the Legendre equation. Restricting solutions to axisymmetric ones (no $\phi$ dependence $\implies m =0$), then this reduces to \\
+\begin{align*} 
+(1 - s^2) V''(s) - 2s V'(s) + \lambda (\lambda + 1) V(s) &= 0 \\
+\end{align*}
+}
 
 
 \vspace{0.3in}
