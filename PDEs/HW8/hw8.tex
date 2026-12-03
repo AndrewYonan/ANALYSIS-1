@@ -189,7 +189,7 @@ Restricting solutions to axisymmetric ones (no $\phi$ dependence $\implies m =0 
 \end{align*}
 Which has solution modes $P_n(s)$ where $P_n$ is the $n$th order Legendre polynomial for $n \geq 0$ (can be derived with the method of Frobenius). Note that bounded solutions only exist for $\lambda = n$ for $n \in \mathbb{N}$. \\ \\
 Taking all of this together, the general axisymmetric ($m = 0$) solution of Laplace's equation in spherical coordinates is \\
-$$u(r, \theta) = \sum_{n = 0}^{\infty} P_n(\cos \theta) \left( \vphantom{\frac{1}{1}} Ar^n + Br^{-n-1} \right) $$ \\
+$$u(r, \theta) = \sum_{n = 0}^{\infty} P_n(\cos \theta) \left( \vphantom{\frac{1}{1}} A_nr^n + B_n r^{-n-1} \right) $$ \\
 Since our domain is the interior of the sphere $x^2 + y^2 + z^2 = a^2$, this includes $r = 0$, at which the $Br^{-n-1}$ term diverges. We remove this term because we are only looking for bounded solutions. Hence, our general solution is 
 $$\boxed{u(r, \theta) = \sum_{n = 0}^{\infty} A_n r^n P_n(\cos \theta)}$$ \\
 We now enforce the boundary condition $u(x,y,z) = \cos^2 \theta$ on the boundary of the ball. In spherical coordinates, this means $u(a) = \cos^2 \theta$:
@@ -203,7 +203,48 @@ Since we can't read off the $A_n$ coefficients like Fourier series coefficients,
 Note that by orthogonality,
 $$\int_{-1}^{1} P_m (s) P_n(s) ds = \begin{cases} 0 \;\;\;\; \text{if $m \neq n$} \\ \frac{2}{2m+1} \;\;\;\; \text{if $m = n$} \end{cases}$$ \\
 If we let $s = \cos \theta$, then $ds = -\sin \theta d \theta$ and we have  \\
-$$\int_{0}^{\pi} P_m (\cos \theta) P_n(\cos \theta) \sin \theta d \theta = \begin{cases} 0 \;\;\;\; \text{if $m \neq n$} \\ \frac{2}{2m+1} \;\;\;\; \text{if $m = n$} \end{cases}$$ \\
+$$\int_{0}^{\pi} P_m (\cos \theta) P_n(\cos \theta) \sin \theta d \theta = \begin{cases} 0 \;\;\;\; \text{if $m \neq n$} \\ \frac{2}{2m+1} \;\;\;\; \text{if $m = n$} \end{cases}$$ \\ \\
+Hence, let us also multiply both sides by $\sin \theta$ and then integrate both sides from $\theta = 0$ to $\theta = \pi$. 
+\begin{align*}
+\int_{0}^{\pi} \sum_{n = 0}^{\infty} A_n a^n P_m (\cos \theta) P_n(\cos \theta) \sin \theta d\theta = \int_0^{\pi} P_m (\cos \theta)\cos^2 \theta \sin \theta d \theta \\
+\end{align*}
+If we assume uniform convergence of the sum, we can exchange the sum and integral signs. \\
+\begin{align*}
+\sum_{n = 0}^{\infty} A_n a^n \int_{0}^{\pi}  P_m (\cos \theta) P_n(\cos \theta) \sin \theta d\theta = \int_0^{\pi} P_m (\cos \theta)\cos^2 \theta \sin \theta d \theta \\
+\end{align*}
+By orthogonality, all terms of the sum will be zero except the $m_{\text{th}}$ term. \\
+\begin{align*}
+A_m a^m \left(  \frac{2}{2m + 1} \right) &= \int_0^{\pi} P_m (\cos \theta)\cos^2 \theta \sin \theta d \theta \;\;\;\;\; \text{(let $s = \cos \theta$)} \\ \\
+&= \int_{-1}^{1} P_m (s)s^2 ds
+\end{align*}
+To evaluate this integral, it would be convenient to express $s^2$ in the basis of Legendre polynomials $P_n(s)$. Due to the low degree, we can finesse our way to a linear combination without relying on linear algebra methods: \\
+\begin{align*}
+P_2(s) &= \frac{1}{2} (3s^2 - 1) \\
+\implies& \frac{2}{3} P_2 (s) + \frac{1}{3} = s^2 \\
+\implies& \frac{2}{3} P_2 (s) + \frac{1}{3} P_0(s) = s^2 \\
+\end{align*}
+Hence
+\begin{align*}
+& \int_{-1}^{1} P_m (s)s^2 ds = \int_{-1}^{1} P_m (s) \left( \frac{2}{3} P_2 (s) + \frac{1}{3} P_0(s)\right) ds  \\ \\
+&= \frac{2}{3} \int_{-1}^{1} P_m (s) P_2 (s) ds  +  \frac{1}{3} \int_{-1}^{1} P_m(s) P_0(s) ds \\ \\
+&= \begin{cases} 
+2/3\;\;\;\; \text{if $m = 0$}  \\
+4/15 \;\;\;\; \text{if $m = 2$}  \\
+0 \;\;\;\; \text{otherwise}  \\
+\end{cases} := H(m)
+\\ \\
+\end{align*}
+Hence $$A_m = \frac{2m + 1}{2 a^m} H(m)$$
+We have
+$$A_0 = \left( \frac{1}{2} \right) \left( \frac{2}{3} \right) = \frac{1}{3}$$
+And  \\
+$$A_2 = \left( \frac{5}{2a^2} \right) \left( \frac{4}{15} \right) = \frac{2}{3a^2}$$
+Since the coefficient $A_m = 0$ except for $m = 0$ and $m=2$, our solution reduces to only these two terms:
+\begin{align*}
+u(r, \theta) &= A_0 r^0 P_0 (\cos \theta) + A_2 r^2 P_2 (\cos \theta) \\ \\
+&= \frac{1}{3} + \frac{2}{3a^2} r^2 P_2 (\cos \theta) \\ \\
+&=  \boxed{\frac{1}{3} + \frac{1}{3} \left( \frac{r}{a} \right)^2 \left( \vphantom{\frac{1}{1}} 3 \cos^2 \theta - 1 \right)}
+\end{align*}
 }
 
 
@@ -219,19 +260,77 @@ and
 $u(0, r) = U_0$
 for all $0 \leq r < a$.
 \begin{enumerate}[(a)]
-\item Write down the heat equation with $k > 0$ in spherical coordinates. Then, write down the reduced PDE that $u(t,r)$ satisfies. \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+\item Write down the heat equation with $k > 0$ in spherical coordinates. Then, write down the reduced PDE that $u(t,r)$ satisfies. \\ \\ \textcolor{blue}{\textbf{Solution} — The 1D heat equation
+$$u_{xx} - \frac{1}{k} u_t = 0$$ can be extended to higher dimensions by replacing the spatial derivative with the Laplacian:
+$$\Delta u - \frac{1}{k} u_t = 0$$
+Or, expressed in spherical coordinates:
+$$u_{rr} + \frac{2}{r} u_r + \frac{1}{r^2} \left( u_{\theta \theta} + \cot( \theta) u_{\theta} + \frac{1}{\sin^2 \theta} u_{\phi \phi} \right) - \frac{1}{k} u_t = 0$$
+If we're only looking for radial solutions $u(t,r)$, then we can discard the angular information in the above equation. Namely, all radial solutions we get out of this equation by definition won't depend on $\theta$ and $\phi$, trivializing the angular derivatives to $0$: \\
+$$\boxed{u_{rr} + \frac{2}{r} u_r - \frac{1}{k} u_t = 0}$$
+}
 
-\item We can't use separation of variables if the BC is inhomogeneous. So, first find an equilibrium solution $u_\infty(r)$ that satisfies the latter PDE from part (a), the boundary condition, and the condition $\lim_{r \to 0} |u_\infty(r)| <\infty$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+\item We can't use separation of variables if the BC is inhomogeneous. So, first find an equilibrium solution $u_\infty(r)$ that satisfies the latter PDE from part (a), the boundary condition, and the condition $\lim_{r \to 0} |u_\infty(r)| <\infty$. \\ \\ \textcolor{blue}{\textbf{Solution} — The limiting equilibrium solution $u_{\infty}(r)$, as $t \to \infty$, by definition, can't depend on time, so it has no time dependence and still must be a solution to the PDE.
+\begin{align*}
+u_{\infty}''(r) + \frac{2}{r} u_{\infty}'(r) = 0
+\end{align*}
+If we multiply by $r^2$, we find Euler's form:
+\begin{align*}
+r^2 u_{\infty}''(r) + 2r u_{\infty}'(r) = 0
+\end{align*}
+Guess $r_{\infty}(r) = r^{\alpha}$ for some $\alpha \in \mathbb{R}$. Then
+\begin{align*}
+& \alpha (\alpha - 1) r^{\alpha} + 2 \alpha r^{\alpha} = 0 \\ 
+\implies& \alpha (\alpha - 1) + 2 \alpha = 0 \\
+\implies& \alpha (\alpha + 1) = 0 \\
+\implies& \alpha = 0 \;\;\;\; \text{OR} \;\;\;\; \alpha = -1 \\
+\end{align*}
+We get a full solution with two linearly independent modes:
+$$u_{\infty}(r) = C_0 + \frac{C_1}{r}$$ \\
+To satisfy $\lim_{r \to 0} |u_\infty(r)| <\infty$ we are forced to choose $C_1 = 0$ and thus discard the rational solution mode:
+$$u_{\infty}(r) = C_0$$ \\
+Then, the
+since the boundary condition $u(t,a) = U_B$ is valid for all positive $t$, it must certainly be valid in the positive limit $t \to \infty$. Hence $u_{\infty}(a) = U_B$, and this is exactly the boundary condition for the steady-state solution. We enforce:
+\begin{align*}
+u_{\infty}(a) = U_B \implies& C_0 = U_B
+\end{align*}
+Together, the steady state solution satisfying regularity at the origin and the boundary condition is $$\boxed{u_{\infty}(r) = U_B}$$
+}
 
-\item Let $v(t,r) = u(t,r) - u_\infty(r)$ and write down the PDE, BC, and IC that $v$ satisfies. \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+\item Let $v(t,r) = u(t,r) - u_\infty(r)$ and write down the PDE, BC, and IC that $v$ satisfies. \\ \\ \textcolor{blue}{\textbf{Solution} — Then
+\begin{align*}
+& u(t,r) = v(t,r) + u_\infty(r) \\ \\
+\implies& u_r = v_r + u_\infty'(r) \\ 
+\implies& u_{rr} = v_{rr} + u_\infty''(r) \\
+\implies& u_{t} = v_{t} \\
+\end{align*}
+Substituting into the radial PDE, we get
+$$\left(  \vphantom{\frac{1}{1}} v_{rr} + u_\infty''(r)  \right) + \frac{2}{r} \left( \vphantom{\frac{1}{1}} v_r + u_\infty'(r) \right) - \frac{1}{k} v_{t} = 0$$
+$$\boxed{v_{rr} + \frac{2}{r} v_r - \frac{1}{k} v_t = 0}$$
+For the boundary condition,
+\begin{align*}
+u(t,a) = U_B \implies& v(t,a) + u_{\infty}(a) = U_B \\ 
+\implies& v(t,a) + U_B = U_B \\ 
+\implies& \boxed{v(t,a) = 0} 
+\end{align*}
+We achieve the homogeneous boundary condition that we wanted. For the initial condition, 
+\begin{align*}
+u(0,r) = U_0 \implies& v(0,r) + u_{\infty}(r) = U_0 \\ 
+\implies& v(0,r) + U_B= U_0 \\ 
+\implies& \boxed{v(0,r) = U_0 - U_B} \\ 
+\end{align*}
+}
 
 \item Using separation of variables with $v(t,r) = T(t) R(r)$, find the general solution for $v(t,r)$. In order to solve the $R(r)$ problem, you will need to change variables by letting
 $$R(r) = r^{-1}w(r)$$
-with $w(0) = 0$ and solve for the unknown function $w(r)$. Once you find the general solution by using superposition, do not solve for the Fourier coefficients. \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+with $w(0) = 0$ and solve for the unknown function $w(r)$. Once you find the general solution by using superposition, do not solve for the Fourier coefficients. \\ \\ \textcolor{blue}{\textbf{Solution} — Assuming the separated solution $v(t,r) = T(t)R(r)$ and plugging into the $v$ equation,
+$$TR'' + \frac{2}{r} TR' - \frac{1}{k} T'R = 0$$
+Dividing by $TR$,
+$$\frac{R''}{R} + 2 \frac{R'}{rR} - \frac{1}{k} \frac{T'}{T} = 0$$
+which is separable:
+$$\frac{R''}{R} + 2 \frac{R'}{rR} = \frac{1}{k} \frac{T'}{T} = \mu$$ \\
+Yielding two independent ODEs:
+$$1$$
+}
 
 \item The Fourier coefficients in $v(t,r)$ are
 $$B_n = 2a \frac{(-1)^{n+1}}{n\pi} (U_0 - U_B).$$
