@@ -167,7 +167,7 @@ Hence we get two angular equations:
 $$\sin^2 \theta \Theta'' + \sin \theta \cos \theta \Theta' + \left[ \vphantom{\frac{1}{1}}\lambda (\lambda + 1) \sin^2 \theta - \nu \right] \Theta  = 0$$
 and
 $$\Phi '' + \nu \Phi = 0$$
-From a previous derivation in HW7 problem 2a, an equation of the form $\Phi'' + \nu \Phi = 0$, when $2\pi$-periodicity of solutions is enforced, this restricts the general solution to integer frequencies:
+From a previous derivation in HW7 problem 2a, an equation of the form $\Phi'' + \nu \Phi = 0$, when $2\pi$-periodicity of solutions is enforced, restricts the general solution to integer frequencies:
 $$\Phi(\phi) = C_0 \cos( m \phi) + C_1 \sin(m\phi)$$ \\
 causing $\nu = m^2$ for $m \in \mathbb{N} \cup \{ 0 \}$. Then our $\Theta$ equation (divided by $\sin^2 \theta$) becomes:
 \begin{align*}
@@ -277,7 +277,7 @@ If we multiply by $r^2$, we find Euler's form:
 \begin{align*}
 r^2 u_{\infty}''(r) + 2r u_{\infty}'(r) = 0
 \end{align*}
-Guess $r_{\infty}(r) = r^{\alpha}$ for some $\alpha \in \mathbb{R}$. Then
+Guess $u_{\infty}(r) = r^{\alpha}$ for some $\alpha \in \mathbb{R}$. Then
 \begin{align*}
 & \alpha (\alpha - 1) r^{\alpha} + 2 \alpha r^{\alpha} = 0 \\ 
 \implies& \alpha (\alpha - 1) + 2 \alpha = 0 \\
@@ -345,18 +345,89 @@ Applying the substitution $w(r) = r R(r)$
 & R'(r) = \frac{rw' - w}{r^2}  \\
 & R''(r) = \frac{r^3w'' - 2r^2 w' + 2rw}{r^4}  \\
 \end{align*}
+Substituting into the radial equation,
+$$r^2 \left( \frac{r^3w'' - 2r^2 w' + 2rw}{r^4} \right) + 2r \left( \frac{rw' - w}{r^2}  \right) - \mu r^2 \left( \frac{w}{r} \right)$$
+$$rw'' - \mu r w = 0$$
+$$w'' - \mu w = 0$$
+For $r \neq 0$. This has solutions
+\begin{align*}
+\text{\textbf{For $\mu < 0$}}: & \;\;\;\; w(r) = c_1 \cos (\sqrt{-\mu} r) + c_2 \sin(\sqrt{-\mu} r) \\
+\text{\textbf{For $\mu = 0$}}: & \;\;\;\; w(r) = c_3 + c_4 r \\
+\text{\textbf{For $\mu > 0$}}: & \;\;\;\; w(r) = c_5 e^{\sqrt{\mu} r} + c_6 e^{-\sqrt{\mu} r}  \\
+\end{align*}
+Enforcing the provided condition $w(0) = 0$,
+\begin{align*}
+\text{\textbf{For $\mu < 0$}}: & \;\;\;\; c_1 = 0 \\
+\text{\textbf{For $\mu = 0$}}: & \;\;\;\; c_3 = 0 \\
+\text{\textbf{For $\mu > 0$}}: & \;\;\;\; c_5 = -c_6  \\
+\end{align*}
+With $w(0) = 0$, our updated solutions are of the form
+\begin{align*}
+\text{\textbf{For $\mu < 0$}}: & \;\;\;\; w(r) = A \sin(\sqrt{-\mu} r) \\
+\text{\textbf{For $\mu = 0$}}: & \;\;\;\; w(r) = B \\
+\text{\textbf{For $\mu > 0$}}: & \;\;\;\; w(r) = C \sinh \left( \sqrt{\mu} r \right) \\
+\end{align*}
+Note that our original boundary condition $R(a) = 0$ propagates through our change of variables: $R(a) = 0 \implies w(a) = a R(a) = 0$. Hence, we can impose $w(a) = 0$ as well: \\ \\
+\textbf{For $\mu < 0$}: 
+\begin{align*}
+w(a) = 0 \implies& A \sin(\sqrt{-\mu} a) = 0 \\
+\implies& \sqrt{-\mu} a = n \pi \;\;\; \text{for $n \in \mathbb{N}^+$ and nontrivial $A \neq 0$} \\
+\implies& \mu_n = - \left( \frac{n\pi}{a} \right)^2
+\end{align*}
+\textbf{For $\mu = 0$}: 
+\begin{align*}
+w(a) = 0 \implies& B = 0 \\
+\end{align*}
+\textbf{For $\mu = 0$}: 
+\begin{align*}
+w(a) = 0 \implies& C \underbrace{\sinh (\sqrt{\mu} a)}_{\neq 0 \;\;\text{for $a > 0$}} = 0 \\
+\implies& C = 0
+\end{align*}
+With both $w(0) = 0$ and $w(a) = 0$ enforced, we find that $\mu < 0$ and our only non-trivial solution mode for $w(r)$ is \\
+$$w_n(r) = A \sin \left( \frac{n \pi r}{a} \right) \;\;\;\; \text{for $n \geq 1$}$$
+$$\implies R_n(r) = \frac{A}{r} \sin \left( \frac{n \pi r}{a} \right) $$ \\
+Now that we have the eigenvalue $\mu_n = - \left( \frac{n \pi }{a} \right)^2$, our time solution is \\
+\begin{align*}
+& T(t) = C_1 e^{\mu k t} \\
+\implies& T_n(t) = C_n e^{- \left( \frac{n \pi }{a} \right)^2 k t} \\
+\end{align*}
+Hence 
+\begin{align*}
+v_n(t,r) &= T_n(t)R_n(r) \\
+&= \left( e^{- \left( \frac{n \pi }{a} \right)^2 k t} \right) \left( \frac{A_n}{r} \sin \left( \frac{n \pi r}{a} \right)  \right) \\
+\end{align*}
+Hence the general solution to $v(t,r)$ is the superposition of all such solution modes:
+$$\boxed{v(t,r) = \sum_{n=1}^{\infty}  A_n \left(  \frac{1}{r} \right)  e^{- \left( \frac{n \pi }{a} \right)^2 k t} \sin \left( \frac{n \pi r}{a} \right)}$$
 }
 
 \item The Fourier coefficients in $v(t,r)$ are
 $$B_n = 2a \frac{(-1)^{n+1}}{n\pi} (U_0 - U_B).$$
-Use this to write down the solution for  $u(t,r)$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+Use this to write down the solution for  $u(t,r)$. \\ \\ \textcolor{blue}{\textbf{Solution} — Since the Fourier coefficients are now known, we know the full solution for $v(t,r)$ with the initial condition $v(0,r) = U_0 - U_B$ enforced:
+$$v(t,r) = 2a (U_0 - U_B) \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n \pi r} e^{- \left( \frac{n \pi }{a} \right)^2 k t} \sin \left( \frac{n \pi r}{a} \right)$$
+ But since $u(t,r) = v(t,r) + u_{\infty}(r)$, we also now know the full solution for $u(t,r)$, with the (corresponding) initial condition $u(0,r) = U_0$. Note that $u_{\infty}(r) = U_B$
+ $$\boxed{u(t,r) = U_B  + 2a (U_0 - U_B) \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n \pi r} e^{- \left( \frac{n \pi }{a} \right)^2 k t} \sin \left( \frac{n \pi r}{a} \right)}$$
+ For $0 < r \leq a$
+}
 
 \item Consider an egg to be a homogenous ball of radius $\pi$ cm.
 Initially, the egg has temperature $20^\circ$C, but it is placed into a pot of boiling water, which is continuously maintained at a temperature of $100^\circ$C.
 Assuming that the associated diffusion constant is $k = 6 \times 10^{-3}$ cm$^2$/sec, determine how long it takes for the center of the egg to reach $50^\circ$C.
-To do this, you must approximate $u(t,0)$ by the first term in the Fourier series expansion and use $\displaystyle \lim_{r \to 0} \frac{\sin(r)}{r} = 1$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+To do this, you must approximate $u(t,0)$ by the first term in the Fourier series expansion and use $\displaystyle \lim_{r \to 0} \frac{\sin(r)}{r} = 1$. \\ \\ \textcolor{blue}{\textbf{Solution} — Since the egg is $\pi$ centimeters in radius, we take $a = \pi$. Since the egg has initial temperature $20 ^\circ C$, we take $U_0 = 20^\circ C$. We interpret the boiling water surrounding the egg as the temperature-enforcing agent at the boundary. That is, the boiling water enforces $U_B = 100 ^\circ C$ on its spherical surface. \\ \\ To find when the center of the egg reaches $50$ degrees, it suffices to find the time $t > 0$ at which $u(t,0) = 50$:
+\begin{align*}
+u(t,0) = \lim_{r \to 0} \left[ 100 - 160\pi \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n \pi r} e^{-n^2 k t} \sin \left( nr \right) \right] = 50\\
+\end{align*}
+Because this isn't analytically solvable, we approximate the value of the series with only its first term, for $n=1$.
+\begin{align*}
+50 =& \lim_{r \to 0} \left[ 100 - 160\pi \left( \frac{1}{\pi r} e^{-k t} \sin r \right) \right] \\
+& = \lim_{r \to 0} \left[ 100 - 160e^{-k t} \left( \frac{\sin r}{r} \right) \right] \\
+& = 100 - 160e^{-k t} \underbrace {\lim_{r \to 0} \left( \frac{\sin r}{r} \right) }_{1} \\
+& = 100 - 160e^{-k t} \\ \\
+\implies& 50 = 160 e^{-kt} \\ \\
+\implies& t = -\frac{1}{k} \ln \left( \frac{50}{160} \right) \\ \\
+\implies& \boxed{t = \frac{1}{k} \ln \left( \frac{16}{5} \right)} \\
+\end{align*}
+Plugging in $k = 6 \times 10^{-3}$ cm$^2$/sec, it takes the center of the egg $\boxed{t \approx 193.9}$ seconds to reach $50 ^\circ C$.
+}
 
 \end{enumerate}
 
@@ -370,7 +441,10 @@ with
 $$u(a, \theta,\phi) = \sin^2(\theta) $$
 on the boundary where $\theta$ is the polar angle (i.e., $z = r\cos\theta$). In particular, your solution must satisfy
 $$\lim_{r\to\infty} | u(r,\theta, \phi) | = 0$$
-for all $0 \leq \phi < 2\pi, 0 \leq \theta \leq \pi$. \\ \\ \textcolor{blue}{\textbf{Solution} — 
-A}
+for all $0 \leq \phi < 2\pi, 0 \leq \theta \leq \pi$. \\ \\ \textcolor{blue}{\textbf{Solution} — We want to solve  
+$$\Delta u = 0$$
+On the exterior of the $a$-radius ball. Hence, we use spherical coordinates. We transform this differential equation to spherical, $u(x,y,z) \to u(r, \theta, \phi)$, and the Laplacian operator becomes the spherical Laplacian operator:
+$$u_{rr} + \frac{2}{r} u_r + \frac{1}{r^2} \left( u_{\theta \theta} + \cot( \theta) u_{\theta} + \frac{1}{\sin^2 \theta} u_{\phi \phi} \right) = 0$$
+}
 
 \end{document}
