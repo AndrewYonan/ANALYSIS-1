@@ -329,7 +329,22 @@ $$\frac{R''}{R} + 2 \frac{R'}{rR} - \frac{1}{k} \frac{T'}{T} = 0$$
 which is separable:
 $$\frac{R''}{R} + 2 \frac{R'}{rR} = \frac{1}{k} \frac{T'}{T} = \mu$$ \\
 Yielding two independent ODEs:
-$$1$$
+$$\begin{cases}
+T' - \mu k T = 0 \\
+r^2 R'' + 2r R' - \mu r^2 R = 0
+\end{cases}$$ \\
+The time equation has general solutions
+\begin{align*}
+T_0(t) = C_0 \;\;\; & \text{for $\mu = 0$} \\
+T(t) = C_1 e^{\mu k t}  \;\;\; & \text{for $\mu \neq 0$}
+\end{align*}
+Our boundary condition is $v(t,a) = 0 \implies T(t)R(a) = 0 \implies R(a) = 0$ for nontrivial solutions. Since this only gives us a radial constraint, we can't say anything more about the time equation solutions yet. We move to the radial equation. \\ \\
+Applying the substitution $w(r) = r R(r)$
+\begin{align*}
+& R(r) = \frac{w}{r} \\
+& R'(r) = \frac{rw' - w}{r^2}  \\
+& R''(r) = \frac{r^3w'' - 2r^2 w' + 2rw}{r^4}  \\
+\end{align*}
 }
 
 \item The Fourier coefficients in $v(t,r)$ are
