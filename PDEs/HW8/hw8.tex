@@ -169,7 +169,7 @@ and
 $$\Phi '' + \nu \Phi = 0$$
 From a previous derivation in HW7 problem 2a, an equation of the form $\Phi'' + \nu \Phi = 0$, when $2\pi$-periodicity of solutions is enforced, restricts the general solution to integer frequencies:
 $$\Phi(\phi) = C_0 \cos( m \phi) + C_1 \sin(m\phi)$$ \\
-causing $\nu = m^2$ for $m \in \mathbb{N} \cup \{ 0 \}$. Then our $\Theta$ equation (divided by $\sin^2 \theta$) becomes:
+causing $\nu = m^2$ for $m \in \mathbb{N} \cup \{ 0 \}$. Note that we include $m=0$ because this yields constant solutions in $\Phi$, which are also acceptable, per the periodic boundary conditions. Then our $\Theta$ equation (divided by $\sin^2 \theta$) becomes:
 \begin{align*}
 \Theta'' + \cot \theta \Theta' + \left[ \lambda (\lambda + 1) - \frac{m^2}{\sin^2 \theta} \right] \Theta  = 0
 \end{align*}
@@ -426,7 +426,7 @@ Because this isn't analytically solvable, we approximate the value of the series
 \implies& t = -\frac{1}{k} \ln \left( \frac{50}{160} \right) \\ \\
 \implies& \boxed{t = \frac{1}{k} \ln \left( \frac{16}{5} \right)} \\
 \end{align*}
-Plugging in $k = 6 \times 10^{-3}$ cm$^2$/sec, it takes the center of the egg $\boxed{t \approx 193.9}$ seconds to reach $50 ^\circ C$.
+Plugging in $k = 6 \times 10^{-3}$ cm$^2$/sec, it takes the center of the egg $\boxed{t \approx 193.9}$ seconds to reach $50 ^\circ C$ (a little over $3$ minutes).
 }
 
 \end{enumerate}
@@ -442,9 +442,33 @@ $$u(a, \theta,\phi) = \sin^2(\theta) $$
 on the boundary where $\theta$ is the polar angle (i.e., $z = r\cos\theta$). In particular, your solution must satisfy
 $$\lim_{r\to\infty} | u(r,\theta, \phi) | = 0$$
 for all $0 \leq \phi < 2\pi, 0 \leq \theta \leq \pi$. \\ \\ \textcolor{blue}{\textbf{Solution} — We want to solve  
-$$\Delta u = 0$$
-On the exterior of the $a$-radius ball. Hence, we use spherical coordinates. We transform this differential equation to spherical, $u(x,y,z) \to u(r, \theta, \phi)$, and the Laplacian operator becomes the spherical Laplacian operator:
+$$\Delta u = 0$$ 
+$$\implies \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}  = 0$$ \\
+On the exterior of the $a$-radius ball. Hence, we use spherical coordinates. We transform this differential equation to spherical, $u(x,y,z) \to u(r, \theta, \phi)$, and the Laplacian operator becomes the spherical Laplacian operator.
 $$u_{rr} + \frac{2}{r} u_r + \frac{1}{r^2} \left( u_{\theta \theta} + \cot( \theta) u_{\theta} + \frac{1}{\sin^2 \theta} u_{\phi \phi} \right) = 0$$
+As derived in Question 2, this equation leads to the general radial and longitudinal solution modes \\
+$$\begin{cases}
+R(r) = A r^{\lambda} + B r^{-\lambda - 1} \\
+\Phi(\phi) = C_0 \cos( m \phi) + C_1 \sin(m\phi)
+\end{cases}$$ \\ \\
+And the $\Theta$ equation (transformed to $V(s)$ via $s = \cos \theta$)
+$$(1 - s^2) V''(s) - 2s V'(s) + \left[ \lambda (\lambda + 1) - \frac{m^2}{1 - s^2} \right] V(s) = 0 $$
+(The Associated Legendre equation). Because of the rotational symmetry of our domain and the $\phi$-independence of the boundary condition $u(a, \theta,\phi) = \sin^2(\theta)$, our most general solution still will not depend on $\phi$. Hence we can set $m=0$ without loss of generality. This reduces our longitudinal ($\Phi$) solution modes to constants and simplifies the latitudinal ($\Theta$) equation to the Legendre Equation. Hence our general solution modes reduce to
+$$\begin{cases}
+R(r) = A r^{n} + B r^{-n - 1} \\
+\Phi(\phi) = C_0 \\
+\Theta_n(\theta) = P_n(\cos \theta) \;\;\;\; \text{for $n \geq 0$}
+\end{cases}$$ \\
+Where $P_n$ is the $n$th Legendre polynomial. Note that filtering for bounded solutions to the Legendre Equation forces $\lambda = n$ (not derived in this homework). We can further reduce the radial equation to $$R(r) = B r^{-n - 1}$$ by discarding the unbounded solution component $A r^n$ on the domain $r > a$. Our general solution to Laplace's equation on the exterior of the ball is then
+$$u(r,\theta) = \sum_{n=0}^{\infty} B_n r^{-(n+1)} P_n (\cos \theta)$$
+If we enforce $u(a, \theta,\phi) = \sin^2(\theta)$,
+\begin{align*}
+u(a,\theta) = \sum_{n=0}^{\infty} B_n a^{-(n+1)} P_n (\cos \theta) =  \sin^2(\theta)\\
+\end{align*}
+Isolate and solve for the $m$th coefficient by multiplying by $P_m(\cos \theta) \sin \theta$ and integrating both sides from $0$ to $\pi$ (our goal is to exploit the orthogonality of Legendre polynomials):
+\begin{align*}
+\sum_{n=0}^{\infty} B_n a^{-(n+1)} P_m (\cos \theta) P_n (\cos \theta) \sin \theta =  P_m (\cos \theta) \sin^3(\theta) \\
+\end{align*}
 }
 
 \end{document}
